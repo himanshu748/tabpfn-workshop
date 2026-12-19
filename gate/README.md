@@ -29,3 +29,16 @@ This integration consumes [Autofit Arena's Python port](https://github.com/himan
 IBM Telco churn used 1,800 training and 600 validation rows. The same validation set selected the winner and informed this analysis. The results are optimistic until retested. Follow the upstream setup to run a new session and pass its results/experiments.jsonl via --input. This tool needs no LLM for replay.
 
 [Apache 2.0](../LICENSE) covers the project code. Upstream data and models keep their own terms.
+
+## Verify against the source experiment
+
+[Included session report](session-report.md) · [Trial records](session.json). The interface is the Arena Python port. The command below reads its raw run log directly.
+
+From this project directory, check out the exact upstream revision and use its outputs directly. For new model calls, follow the [upstream instructions](https://github.com/himanshu748/autofit-arena/tree/85aefb733e0d67893486a79c0db3cb402e8c2ae1).
+
+```bash
+SRC=$(mktemp -d)
+git clone https://github.com/himanshu748/autofit-arena.git "$SRC"
+git -C "$SRC" checkout --detach 85aefb733e0d67893486a79c0db3cb402e8c2ae1
+python run.py --input "$SRC/results/experiments.jsonl"
+```

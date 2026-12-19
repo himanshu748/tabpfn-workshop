@@ -35,3 +35,14 @@ All comparisons use seed 0 and a fixed split per dataset. The reference model is
 Both classification datasets use ordinary accuracy.
 
 [Apache 2.0](../LICENSE) covers the project code. Upstream data and models keep their own terms.
+
+## Verify against the source experiment
+
+From this project directory, check out the exact upstream revision and use its outputs directly. For new model calls, follow the [upstream instructions](https://github.com/himanshu748/tabpfn-thinking-compass/tree/61723d3171b9d77bf2206015acae715b4bef7f0e).
+
+```bash
+SRC=$(mktemp -d)
+git clone https://github.com/himanshu748/tabpfn-thinking-compass.git "$SRC"
+git -C "$SRC" checkout --detach 61723d3171b9d77bf2206015acae715b4bef7f0e
+python run.py --file "$SRC/results/benchmark_summary.csv"
+```

@@ -28,7 +28,13 @@ if __name__=='__main__':
     p.add_argument('--allow',nargs='*',choices=['children','child_text','parent_text'],default=['children'])
     p.add_argument('--metric',choices=['ap','auc'],default='ap')
     p.add_argument('--input',type=Path,default=Path(__file__).with_name('event.jsonl'))
+    p.add_argument('--nested',type=Path,help='TabPFN-Rel evaluation JSON for the reference task')
     a=p.parse_args()
+    if a.nested:
+        r,=[x for x in json.loads(a.nested.read_text()) if x['model'].startswith('tabpfn-rel-')]
+        if r['test_rows']!=2223 or round(r['positive_rate'],4)!=.2479:
+            p.error('Expected the 05:00 UTC reference split')
+        views['nested']=(views['nested'][0],r['average_precision'],r['roc_auc'])
     view=select(set(a.allow),1 if a.metric=='ap' else 2)
     print(view,'reference AP and ROC AUC',views[view][1:])
     for row in a.input.open():print(json.dumps(project(json.loads(row),view)))

@@ -46,3 +46,14 @@ The target is a tip of at least 20% on card-paid NYC Yellow Taxi rides. First we
 [Week records](https://github.com/himanshu748/tabpfn4-scale-atlas/blob/main/results/scale_week.jsonl) · [Month records](https://github.com/himanshu748/tabpfn4-scale-atlas/blob/main/results/scale_month.jsonl). Follow the linked Reproduce section to rerun the benchmarks. trials.json retains the fields needed for the offline calculation.
 
 [Apache 2.0](../LICENSE) covers the project code. Upstream data and models keep their own terms.
+
+## Verify against the source experiment
+
+From this project directory, check out the exact upstream revision and use its outputs directly. For new model calls, follow the [upstream instructions](https://github.com/himanshu748/tabpfn4-scale-atlas/tree/e8ddcca23007e7bc243a5bdce092a863c4726c31).
+
+```bash
+SRC=$(mktemp -d)
+git clone https://github.com/himanshu748/tabpfn4-scale-atlas.git "$SRC"
+git -C "$SRC" checkout --detach e8ddcca23007e7bc243a5bdce092a863c4726c31
+python run.py --week "$SRC/results/scale_week.jsonl" --month "$SRC/results/scale_month.jsonl"
+```

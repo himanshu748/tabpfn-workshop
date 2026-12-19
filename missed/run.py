@@ -30,9 +30,25 @@ def report(cohort,miss,rate):
         print(f"{r['model']:9} {r['rows']:8}  missed {fn:4}  false alarms {fp:4}  cost {loss:.1f}")
     print('Minimum cost',min(choices))
 
+
+def read_runs(path):
+    records=[json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    if not records or len({(r['seed'],r['dataset']) for r in records})!=1:
+        raise ValueError('Use one dataset and seed per file')
+    if any(r['test_rows']!=20000 or r['status']!='ok' for r in records):
+        raise ValueError('Expected complete runs on 20,000 held-out trips')
+    if records[0]['model']!='constant' or not any(r['model']=='tabpfn4' for r in records):
+        raise ValueError('Start with the constant baseline and include TabPFN-4')
+    return [dict(rows=r['train_rows'],model=r['model'],accuracy=r['accuracy'],
+                 balanced_accuracy=r['balanced_accuracy'],seconds=r['total_seconds']) for r in records]
+
 if __name__=='__main__':
     a=argparse.ArgumentParser()
     a.add_argument('--miss',type=float,default=1)
     a.add_argument('--rate',type=float)
+    a.add_argument('--week',type=Path)
+    a.add_argument('--month',type=Path)
     opt=a.parse_args()
+    for cohort,path in [('week',opt.week),('month',opt.month)]:
+        if path:data[cohort]=read_runs(path)
     for c in data: report(c,opt.miss,opt.rate)

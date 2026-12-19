@@ -19,12 +19,28 @@ def plan(jobs,slack=1.0):
     if not states:return None
     return max(states.values(),key=lambda v:(v[0],-v[1][-1][2]))
 
+
+def read_runs(path):
+    records=[json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    if not records or len({(r['seed'],r['dataset']) for r in records})!=1:
+        raise ValueError('Use one dataset and seed per file')
+    if any(r['test_rows']!=20000 or r['status']!='ok' for r in records):
+        raise ValueError('Expected complete runs on 20,000 held-out trips')
+    if records[0]['model']!='constant' or not any(r['model']=='tabpfn4' for r in records):
+        raise ValueError('Start with the constant baseline and include TabPFN-4')
+    return [dict(rows=r['train_rows'],model=r['model'],accuracy=r['accuracy'],
+                 balanced_accuracy=r['balanced_accuracy'],seconds=r['total_seconds']) for r in records]
+
 if __name__=='__main__':
     a=argparse.ArgumentParser()
     a.add_argument('--seconds',type=int,default=130)
     a.add_argument('--reserve',type=float,default=0.2)
     a.add_argument('--jobs',type=Path,help='JSON array of [deadline, cohort] pairs')
+    a.add_argument('--week',type=Path)
+    a.add_argument('--month',type=Path)
     opt=a.parse_args()
+    for cohort,path in [('week',opt.week),('month',opt.month)]:
+        if path:data[cohort]=read_runs(path)
     jobs=json.loads(opt.jobs.read_text()) if opt.jobs else [(opt.seconds,c) for c in ['week','month','month','month']]
     if not jobs or not 0<=opt.reserve<=10: a.error('Need jobs and 0 to 10 reserve')
     best=plan(jobs,1+opt.reserve)

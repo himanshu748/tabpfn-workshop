@@ -27,3 +27,16 @@ This project uses **existing model runs** from [tabpfn-rel-nested-gharchive](htt
 GH Archive for 2 January 2024 links repositories, actors, events and child records by ID. The question is whether a repository active in the preceding 30 minutes receives a push in the next 30. At 05:00 UTC the 2,223 active repositories have a 24.79% positive rate. Run the upstream download, prepare, ablation and evaluation scripts for the full model. Published nested TabPFN-Rel achieved 0.7873 AP against 0.7766 for events only and 0.7516 for hand-built LightGBM. All comparisons come from a single anchor. The scripts embed the rounded scores used for the decision.
 
 [Apache 2.0](../LICENSE) covers the project code. Upstream data and models keep their own terms.
+
+## Verify against the source experiment
+
+This replaces the nested score with the TabPFN-Rel evaluation file. Comparison scores stay fixed. Only compare runs using the same task and cutoff.
+
+From this project directory, check out the exact upstream revision and use its outputs directly. For new model calls, follow the [upstream instructions](https://github.com/himanshu748/tabpfn-rel-nested-gharchive/tree/d8ef486566dd225974281c6470382139cd3b135c).
+
+```bash
+SRC=$(mktemp -d)
+git clone https://github.com/himanshu748/tabpfn-rel-nested-gharchive.git "$SRC"
+git -C "$SRC" checkout --detach d8ef486566dd225974281c6470382139cd3b135c
+python run.py --nested "$SRC/results/tabpfn_rel_nested.json"
+```

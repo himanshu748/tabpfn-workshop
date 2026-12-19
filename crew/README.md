@@ -27,3 +27,16 @@ This project uses **existing model runs** from [tabby-senses-lab](https://github
 The inputs are compact first-alarm logs for 30 slow-drift and 40 mixed UR5e simulations. Each matrix row is one arm and each column one of six joints. Values are tenths of a second since start, or null for no event. Truth is used only for scoring. Run bash replay.sh upstream to regenerate the detector streams. For each joint take the first sample at or above 0.5 in the replay and threshold probability arrays and the first positive label. Sample index zero corresponds to 0.5 s, with 0.1 s steps. These single alarms differ from the original two-tick encoder policy. This simulation studies downstream decisions with fixed logs and ignores wall-clock inference latency.
 
 [Apache 2.0](../LICENSE) covers the project code. Upstream data and models keep their own terms.
+
+## Verify against the source experiment
+
+From this project directory, check out the exact upstream revision and use its outputs directly. For new model calls, follow the [upstream instructions](https://github.com/himanshu748/tabby-senses-lab/tree/3d2a27e936ea62145f625f4bf2382103bcd2fc23).
+
+```bash
+SRC=$(mktemp -d)
+git clone https://github.com/himanshu748/tabby-senses-lab.git "$SRC"
+git -C "$SRC" checkout --detach 3d2a27e936ea62145f625f4bf2382103bcd2fc23
+(cd "$SRC" && python -m pip install -r requirements.txt && bash replay.sh)
+python ../rebuild_signals.py "$SRC/replay"
+python run.py 
+```

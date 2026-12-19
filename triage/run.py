@@ -1,5 +1,6 @@
 """Translate rounded validation scores into operational bounds."""
-import argparse
+import argparse,json
+from pathlib import Path
 # TabPFN-Rel and comparison runs, 2,223 active repositories at the same anchor.
 runs={'nested':(.8565,.6260,.7873),'events':(.8556,.6365,.7766),
       'windowGBDT':(.8489,.6300,.7516)}
@@ -26,6 +27,12 @@ if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--miss',type=float,default=3)
     p.add_argument('--capacity',type=int,default=380)
+    p.add_argument('--nested',type=Path,help='TabPFN-Rel evaluation JSON for the reference task')
     a=p.parse_args()
+    if a.nested:
+        r,=[x for x in json.loads(a.nested.read_text()) if x['model'].startswith('tabpfn-rel-')]
+        if r['test_rows']!=2223 or round(r['positive_rate'],4)!=.2479:
+            p.error('Expected the 05:00 UTC reference split')
+        runs['nested']=(round(r['accuracy'],4),round(r['f1'],4),r['average_precision'])
     if min(a.miss,a.capacity)<0:p.error('negative input')
     print('Choose',cost(a.miss,a.capacity))
