@@ -2,7 +2,7 @@
 
 **Where should four inspectors start?** The zone rule picks L205 at 0.018 while L208 at 0.842 waits. This makes the cost of geographic coverage visible. Scores on these invented lots are illustrative.
 
-[Watch the 24-second demo](demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+**[▶ Play demo in browser](https://himanshu748.github.io/tabpfn-workshop/orchard/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/orchard/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
 ![Results](result.png)
 

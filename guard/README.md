@@ -2,7 +2,7 @@
 
 **Would a corrected test set reverse the win?** Covertype retains its accuracy lead through four arbitrary label corrections. Adult is guaranteed only one. The housing improvement is too small for even one correction under the chosen bound.
 
-[Watch the 24-second demo](demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+**[▶ Play demo in browser](https://himanshu748.github.io/tabpfn-workshop/guard/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/guard/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
 ![Results](result.png)
 

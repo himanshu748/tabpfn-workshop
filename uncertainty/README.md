@@ -2,7 +2,7 @@
 
 **Can two accuracy scores settle a model choice?** On Covertype, Thinking gets nine more answers right. That could mean nine fixes and no regressions or 259 fixes and 250 regressions. Adult gains three correct answers while balanced accuracy falls.
 
-[Watch the 24-second demo](demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+**[▶ Play demo in browser](https://himanshu748.github.io/tabpfn-workshop/uncertainty/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/uncertainty/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
 ![Results](result.png)
 
@@ -32,6 +32,6 @@ All comparisons use seed 0 and a fixed split per dataset. The reference model is
 | adult | off | 0.8768 | 7.2 | 13,226 |
 | adult | medium | 0.8774 | 433.4 | 625,121 |
 
-Housing uses RMSE. Both classification datasets use ordinary accuracy. The guard uses squared errors for the housing bound.
+Both classification datasets use ordinary accuracy.
 
 [Apache 2.0](../LICENSE) covers the project code. Upstream data and models keep their own terms.

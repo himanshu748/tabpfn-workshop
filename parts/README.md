@@ -2,7 +2,7 @@
 
 **Which spares earn their shelf space?** TabPFN scores ten open parts. The eight-unit budget buys L200, L204 and L205 for 9.9 expected hours of downtime covered. L209 has high risk but misses the cut.
 
-[Watch the 24-second demo](demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+**[▶ Play demo in browser](https://himanshu748.github.io/tabpfn-workshop/parts/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/parts/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
 ![Results](result.png)
 

@@ -2,7 +2,7 @@
 
 **Which experiment fits the call centre?** At 26% churn and 400 calls per thousand, the interaction model fits with 397.2 expected calls. At 300 slots the unbalanced baseline wins. At 500 the probability-balanced model wins.
 
-[Watch the 24-second demo](demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+**[▶ Play demo in browser](https://himanshu748.github.io/tabpfn-workshop/serve/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/serve/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
 ![Results](result.png)
 

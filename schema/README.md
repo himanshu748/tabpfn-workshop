@@ -2,7 +2,7 @@
 
 **Which relationships justify reading text?** With child tables and no text, structure reaches 0.7820 average precision. Permit child text and the best measured view reaches 0.7873. Adding parent text as well scored lower at 0.7843.
 
-[Watch the 24-second demo](demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+**[▶ Play demo in browser](https://himanshu748.github.io/tabpfn-workshop/schema/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/schema/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
 ![Results](result.png)
 

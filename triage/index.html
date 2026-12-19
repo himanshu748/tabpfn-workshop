@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Build queue · TabPFN Workshop</title><link rel="stylesheet" href="../style.css"><main><header><a href="../">TABPFN WORKSHOP</a><span>HIMANSHU KUMAR / ADVENT 2026</span></header><h1>Build queue</h1><small>DOOR 15 &nbsp; / &nbsp; Does the best ranking make the best alert queue?</small>
+<video controls playsinline muted preload="auto" aria-label="Build queue demonstration" src="demo.mp4">Download the video below.</video>
+<nav><a href="https://github.com/himanshu748/tabpfn-workshop/tree/main/triage">View code and run instructions</a><a href="demo.mp4" download>Download MP4</a><a href="../">All 18 projects</a></nav>
+<p>At three units per miss, events-only TabPFN-Rel wins with loss 861 versus 887 for nested and 866 for the handcrafted baseline. At 310 alerts only the nested model fits.</p><details><summary>Read the terminal output</summary><pre>$ python run.py 
+nested AP 0.7873 TP FP FN [(267, 35, 284)] alerts 302 loss 887
+events AP 0.7766 TP FP FN [(281, 51, 270)] alerts 332 loss 861
+windowGBDT AP 0.7516 TP FP FN [(286, 71, 265)] alerts 357 loss 866
+Choose (861, &#x27;events&#x27;)
+
+$ python run.py --capacity 310
+nested AP 0.7873 TP FP FN [(267, 35, 284)] alerts 302 loss 887
+events AP 0.7766 TP FP FN [(281, 51, 270)] alerts 332 loss 861
+windowGBDT AP 0.7516 TP FP FN [(286, 71, 265)] alerts 357 loss 866
+Choose (887, &#x27;nested&#x27;)
+</pre></details></main></html>

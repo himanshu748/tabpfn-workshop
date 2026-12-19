@@ -2,7 +2,7 @@
 
 **Which mistakes disappear at full scale?** On 20,000 late-January rides the full model removes 28 misses and 33 false alarms versus 100k rows. Yet if a miss costs only a tenth of a false alarm, the cheapest model is 25k LightGBM.
 
-[Watch the 24-second demo](demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+**[▶ Play demo in browser](https://himanshu748.github.io/tabpfn-workshop/missed/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/missed/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
 ![Results](result.png)
 
