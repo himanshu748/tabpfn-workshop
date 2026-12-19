@@ -1,0 +1,37 @@
+# Nine more correct
+
+**Can two accuracy scores settle a model choice?** On Covertype, Thinking gets nine more answers right. That could mean nine fixes and no regressions or 259 fixes and 250 regressions. Adult gains three correct answers while balanced accuracy falls.
+
+[Watch the 24-second demo](demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+
+![Results](result.png)
+
+## How it works
+
+Compute two feasible extremes of agreement on the same test rows. An exact two-sided McNemar test gives p between 0.0039 and 0.7229 on Covertype. These are sensitivity endpoints. Without row predictions the actual paired p-value is unknown. The test assumes independent pairs and applies to ordinary accuracy. Use --file for matching CSV records.
+
+## Run locally
+
+From this directory with Python 3.12, run the following commands.
+
+
+```bash
+python run.py
+```
+
+## Evidence and reproduction
+
+This project uses **existing model runs** from [tabpfn-thinking-compass](https://github.com/himanshu748/tabpfn-thinking-compass). The new contribution is the analysis or decision logic above. No fresh inference is implied. The linked repository contains the model pipeline and data preparation steps. Fresh hosted runs consume allowance. The default demo uses only the Python standard library.
+
+All comparisons use seed 0 and a fixed split per dataset. The reference model is TabPFN-4. Use the upstream benchmark script in off and medium modes. A single split does not establish population gains. The token column uses the published comparison cost.
+
+| Dataset | Mode | Accuracy or RMSE | Seconds | Tokens |
+|---|---|---:|---:|---:|
+| covertype | off | 0.967625 | 11.8 | 46,227 |
+| covertype | medium | 0.96875 | 1252.3 | 1,076,317 |
+| adult | off | 0.8768 | 7.2 | 13,226 |
+| adult | medium | 0.8774 | 433.4 | 625,121 |
+
+Housing uses RMSE. Both classification datasets use ordinary accuracy. The guard uses squared errors for the housing bound.
+
+[Apache 2.0](../LICENSE) covers the project code. Upstream data and models keep their own terms.

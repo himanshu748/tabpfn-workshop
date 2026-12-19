@@ -1,0 +1,17 @@
+$ python run.py 
+Expected correct (proxy) 60477
+month 500000 finish by 33
+month 500000 finish by 66
+month 500000 finish by 99
+week 100000 finish by 115
+smallest seconds 23 score 60142
+largest seconds 423 score 60599
+
+$ python run.py --seconds 60
+Expected correct (proxy) 60390
+month 100000 finish by 8
+month 100000 finish by 16
+month 100000 finish by 24
+week 100000 finish by 40
+smallest seconds 23 score 60142
+largest seconds 423 score 60599

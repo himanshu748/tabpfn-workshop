@@ -1,0 +1,29 @@
+# Parcel checkpoint
+
+**Where should twelve inspection lanes be used?** With 12 lanes, TabPFN routes 74 drift-exposed placements to inspection versus 63 for the rule, at a cost of three unnecessary checks. With 30 lanes it catches 130 of 135.
+
+[Watch the 24-second demo](demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+
+![Results](result.png)
+
+## How it works
+
+Every 1.6 simulated seconds an inspection gate receives one parcel per arm. The earliest warning latches an arm for review. Least recently inspected arms get priority. Use --lag in tenths of a second. Risk means a sensor fault has started, not that an object was damaged. This downstream simulation does not change the recorded arm motion.
+
+## Run locally
+
+From this directory with Python 3.12, run the following commands.
+
+
+```bash
+python run.py
+python run.py --lanes 30
+```
+
+## Evidence and reproduction
+
+This project uses **existing model runs** from [tabby-senses-lab](https://github.com/himanshu748/tabby-senses-lab). The new contribution is the analysis or decision logic above. No fresh inference is implied. The linked repository contains the model pipeline and data preparation steps. Fresh hosted runs consume allowance. The default demo uses only the Python standard library.
+
+The inputs are compact first-alarm logs for 30 slow-drift and 40 mixed UR5e simulations. Each matrix row is one arm and each column one of six joints. Values are tenths of a second since start, or null for no event. Truth is used only for scoring. Run bash replay.sh upstream to regenerate the detector streams. For each joint take the first sample at or above 0.5 in the replay and threshold probability arrays and the first positive label. Sample index zero corresponds to 0.5 s, with 0.1 s steps. These single alarms differ from the original two-tick encoder policy. This simulation studies downstream decisions with fixed logs and ignores wall-clock inference latency.
+
+[Apache 2.0](../LICENSE) covers the project code. Upstream data and models keep their own terms.

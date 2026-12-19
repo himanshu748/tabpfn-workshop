@@ -1,0 +1,6 @@
+How many parts failed in the historical data?
+Historical count | 53/200 positive rows (26.5%)
+Which new parts are likely to fail?
+Qwen forecast preference 0.730 | target failed
+TabPFN | 200 labelled rows, 10 open cases
+Highest risks L200 1.000, L209 1.000, L205 0.998

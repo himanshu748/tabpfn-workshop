@@ -1,0 +1,31 @@
+# Trial gate
+
+**Should the winning experiment reach retest?** Only probability balancing clears a 0.06 balanced-accuracy lift in eight seconds without losing over 0.001 AUC. Switch the objective to ROC AUC and the build fails.
+
+[Watch the 24-second demo](demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+
+![Results](result.png)
+
+## How it works
+
+Read Autofit Arena JSONL with --input. Return exit status 1 if no candidate survives. The gate explicitly excludes the failed 12-estimator trial. Passing earns a fresh validation run, never automatic promotion. Runtime is one measured run, not a latency guarantee.
+
+## Run locally
+
+From this directory with Python 3.12, run the following commands.
+
+
+```bash
+python run.py
+python run.py --metric roc_auc
+```
+
+## Evidence and reproduction
+
+This project uses **existing model runs** from [autofit-arena](https://github.com/himanshu748/autofit-arena). The new contribution is the analysis or decision logic above. No fresh inference is implied. The linked repository contains the model pipeline and data preparation steps. Fresh hosted runs consume allowance. The default demo uses only the Python standard library.
+
+This integration consumes [Autofit Arena's Python port](https://github.com/himanshu748/autofit-arena/blob/main/scripts/run_arena.py) of the iterative Autofit workflow, not the official Claude Code CLI. Its open-model planner proposed TabPFN-4 experiments using an OpenAI-compatible endpoint. [Session report](https://github.com/himanshu748/autofit-arena/blob/main/results/report.md) and [local session](session.json) include the benchmark evidence. The local copy omits service identifiers and usage metadata. The rejected trial is retained.
+
+IBM Telco churn used 1,800 training and 600 validation rows. The same validation set selected the winner and informed this analysis. The results are optimistic until retested. Follow the upstream setup to run a new session and pass its results/experiments.jsonl via --input. This tool needs no LLM for replay.
+
+[Apache 2.0](../LICENSE) covers the project code. Upstream data and models keep their own terms.

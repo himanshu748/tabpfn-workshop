@@ -1,0 +1,11 @@
+Stock ['L200', 'L204', 'L205'] cost 8 expected hours covered 9.9
+How many lots spoiled in the historical data?
+Historical count | 52/200 positive rows (26.0%)
+Which new lots are likely to spoil?
+Qwen forecast preference 0.797 | target spoiled
+TabPFN | 200 labelled rows, 10 open cases
+Highest risks L200 0.999, L202 0.988, L208 0.842
+Inspect L200 N 0.999
+Inspect L202 S 0.988
+Inspect L203 W 0.527
+Inspect L205 E 0.018

@@ -1,0 +1,40 @@
+# Label correction guard
+
+**Would a corrected test set reverse the win?** Covertype retains its accuracy lead through four arbitrary label corrections. Adult is guaranteed only one. The housing improvement is too small for even one correction under the chosen bound.
+
+[Watch the 24-second demo](demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+
+![Results](result.png)
+
+## How it works
+
+Freeze both sets of predictions. A label change can erase at most two net correct calls. For regression, squared-error differences can move by at most twice the squared range when targets and predictions are bounded in [0, --cap]. Housing uses a hypothetical 5.01 cap. REVIEW means no guarantee, not an observed reversal. This does not cover retraining.
+
+## Run locally
+
+From this directory with Python 3.12, run the following commands.
+
+
+```bash
+python run.py
+python run.py --changes 5
+```
+
+## Evidence and reproduction
+
+This project uses **existing model runs** from [tabpfn-thinking-compass](https://github.com/himanshu748/tabpfn-thinking-compass). The new contribution is the analysis or decision logic above. No fresh inference is implied. The linked repository contains the model pipeline and data preparation steps. Fresh hosted runs consume allowance. The default demo uses only the Python standard library.
+
+All comparisons use seed 0 and a fixed split per dataset. The reference model is TabPFN-4. Use the upstream benchmark script in off and medium modes. A single split does not establish population gains. The token column uses the published comparison cost.
+
+| Dataset | Mode | Accuracy or RMSE | Seconds | Tokens |
+|---|---|---:|---:|---:|
+| covertype | off | 0.967625 | 11.8 | 46,227 |
+| covertype | medium | 0.96875 | 1252.3 | 1,076,317 |
+| adult | off | 0.8768 | 7.2 | 13,226 |
+| adult | medium | 0.8774 | 433.4 | 625,121 |
+| california-housing | off | 0.362111 | 5.2 | 12,000 |
+| california-housing | medium | 0.360873 | 209.5 | 151,742 |
+
+Housing uses RMSE. Both classification datasets use ordinary accuracy. The guard uses squared errors for the housing bound.
+
+[Apache 2.0](../LICENSE) covers the project code. Upstream data and models keep their own terms.

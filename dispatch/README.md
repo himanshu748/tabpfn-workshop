@@ -1,0 +1,48 @@
+# Context dispatch
+
+**Four prediction jobs. One deadline.** A 130-second window fits three 500k jobs and one 100k job. That buys 335 additional expected correct calls over the smallest contexts and finishes in 115 modeled seconds. Full contexts need 423 seconds.
+
+[Watch the 24-second demo](demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+
+![Results](result.png)
+
+## How it works
+
+Feed --jobs a JSON array of [deadline_seconds, cohort] pairs. All jobs arrive together. The dynamic program considers each measured TabPFN context, rounds reserved seconds up, and keeps the best accuracy sum per elapsed second. Default reserve is 20%. The queue is hypothetical. Mixing reference machines and repeating a cohort gives planning proxies, not measured production throughput.
+
+## Run locally
+
+From this directory with Python 3.12, run the following commands.
+
+
+```bash
+python run.py
+python run.py --seconds 60
+```
+
+## Evidence and reproduction
+
+This project uses **existing model runs** from [tabpfn4-scale-atlas](https://github.com/himanshu748/tabpfn4-scale-atlas). The new contribution is the analysis or decision logic above. No fresh inference is implied. The linked repository contains the model pipeline and data preparation steps. Fresh hosted runs consume allowance. The default demo uses only the Python standard library.
+
+The target is a tip of at least 20% on card-paid NYC Yellow Taxi rides. First week uses January 1–6, 2024 to predict January 7. Month uses January 1–24 to predict January 25–31. Each test sample has 20,000 rides. The cohorts overlap and cannot be pooled as independent tests. Runtime includes fitting and prediction. Hardware describes the client runner, not the remote model server.
+
+| Window | Model | Rows | Accuracy | Seconds | CPUs / GB |
+|---|---|---:|---:|---:|---:|
+| week | lightgbm | 25,000 | 0.71285 | 0.59 | 8 / 33.6 |
+| week | tabpfn4 | 25,000 | 0.74600 | 6.61 | 8 / 33.6 |
+| week | lightgbm | 100,000 | 0.73705 | 0.96 | 8 / 33.6 |
+| week | tabpfn4 | 100,000 | 0.75000 | 12.96 | 8 / 33.6 |
+| week | lightgbm | 399,656 | 0.74490 | 2.65 | 8 / 33.6 |
+| week | tabpfn4 | 399,656 | 0.75130 | 49.31 | 8 / 33.6 |
+| month | lightgbm | 25,000 | 0.72600 | 0.74 | 4 / 16.8 |
+| month | tabpfn4 | 25,000 | 0.75370 | 3.89 | 4 / 16.8 |
+| month | lightgbm | 100,000 | 0.74690 | 1.56 | 4 / 16.8 |
+| month | tabpfn4 | 100,000 | 0.75650 | 5.98 | 4 / 16.8 |
+| month | lightgbm | 500,000 | 0.75540 | 5.35 | 4 / 16.8 |
+| month | tabpfn4 | 500,000 | 0.75795 | 27.03 | 4 / 16.8 |
+| month | lightgbm | 1,736,579 | 0.75545 | 18.52 | 4 / 16.8 |
+| month | tabpfn4 | 1,736,579 | 0.75955 | 100.79 | 4 / 16.8 |
+
+[Week records](https://github.com/himanshu748/tabpfn4-scale-atlas/blob/main/results/scale_week.jsonl) · [Month records](https://github.com/himanshu748/tabpfn4-scale-atlas/blob/main/results/scale_month.jsonl). Follow the linked Reproduce section to rerun the benchmarks. trials.json retains the fields needed for the offline calculation.
+
+[Apache 2.0](../LICENSE) covers the project code. Upstream data and models keep their own terms.

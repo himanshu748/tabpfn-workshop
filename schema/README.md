@@ -1,0 +1,29 @@
+# Minimum view
+
+**Which relationships justify reading text?** With child tables and no text, structure reaches 0.7820 average precision. Permit child text and the best measured view reaches 0.7873. Adding parent text as well scored lower at 0.7843.
+
+[Watch the 24-second demo](demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+
+![Results](result.png)
+
+## How it works
+
+Choose the best measured relational representation permitted by --allow and --metric. A small PushEvent adapter demonstrates a projected parent row and timestamped commit children on invented JSONL. The example only emits lengths when permitted. Full reference runs used additional lexical features. No identifiers are anonymized. Selecting a view on one test window is exploratory.
+
+## Run locally
+
+From this directory with Python 3.12, run the following commands.
+
+
+```bash
+python run.py
+python run.py --allow children child_text
+```
+
+## Evidence and reproduction
+
+This project uses **existing model runs** from [tabpfn-rel-nested-gharchive](https://github.com/himanshu748/tabpfn-rel-nested-gharchive). The new contribution is the analysis or decision logic above. No fresh inference is implied. The linked repository contains the model pipeline and data preparation steps. Fresh hosted runs consume allowance. The default demo uses only the Python standard library.
+
+GH Archive for 2 January 2024 links repositories, actors, events and child records by ID. The question is whether a repository active in the preceding 30 minutes receives a push in the next 30. At 05:00 UTC the 2,223 active repositories have a 24.79% positive rate. Run the upstream download, prepare, ablation and evaluation scripts for the full model. Published nested TabPFN-Rel achieved 0.7873 AP against 0.7766 for events only and 0.7516 for hand-built LightGBM. All comparisons come from a single anchor. The scripts embed the rounded scores used for the decision.
+
+[Apache 2.0](../LICENSE) covers the project code. Upstream data and models keep their own terms.
