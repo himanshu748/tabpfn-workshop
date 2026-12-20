@@ -22,17 +22,34 @@
       muted
       preload="auto"
       aria-label="Parcel checkpoint demonstration"
-      src="demo.mp4"
+      src="walkthrough.mp4"
     >
       Download the video below.
     </video>
+    <div class="chapters" aria-label="Video chapters" role="group"><button type="button" data-time="0">0:00 &nbsp; Question</button><button type="button" data-time="28">0:28 &nbsp; Replay</button><button type="button" data-time="112">1:52 &nbsp; Results</button><button type="button" data-time="140">2:20 &nbsp; Limits</button></div>
+    <p>Silent walkthrough · 2:48 &nbsp; / &nbsp; <a href="demo.mp4">Watch the short version</a></p>
+    <script defer src="../chapters.js"></script>
     <nav>
       <a
         href="https://github.com/himanshu748/tabpfn-workshop/tree/main/inspection"
         >View code and run instructions</a
-      ><a href="demo.mp4" download>Download MP4</a
+      ><a href="walkthrough.mp4" download>Download full video</a
       ><a href="../">All 18 projects</a>
     </nav>
+    <details><summary>Read the full transcript and tables</summary>
+<h3>0:00 · Which parcel deserves the next inspection?</h3><p>Parcel checkpoint</p><p>A simulated sorter produces parcels every 16 ticks per arm. Only a limited number of lanes can check a parcel each round.</p>
+<h3>0:14 · Allocate parcel checks</h3><p>Starting settings</p><p>Scenario — drift · Lanes — 12 · Signal delay (ticks) — 0</p><p>Replay the first TabPFN or threshold warning across eight rounds. A hit is a placement exposed to a fault. Actual damage is unknown.</p>
+<h3>0:28 · Eight inspection rounds</h3><p>Scenario — drift · Lanes — 12 · Signal delay (ticks) — 0</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  01"><table><tr><th>Detector</th><th>Risk caught</th><th>Unneeded</th><th>Missed</th></tr><tr><td>TabPFN</td><td>74</td><td>3</td><td>61</td></tr><tr><td>rule</td><td>63</td><td>0</td><td>72</td></tr></table></div><p>Twelve lanes catch eleven additional exposed placements with TabPFN. Three checks go to safe parcels.</p>
+<h3>0:42 · Eight inspection rounds</h3><p>Scenario — drift · Lanes — 4 · Signal delay (ticks) — 0</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  02"><table><tr><th>Detector</th><th>Risk caught</th><th>Unneeded</th><th>Missed</th></tr><tr><td>TabPFN</td><td>27</td><td>1</td><td>108</td></tr><tr><td>rule</td><td>24</td><td>0</td><td>111</td></tr></table></div><p>Cut capacity to four lanes. Most exposures now pass unchecked regardless of detector.</p>
+<h3>0:56 · Eight inspection rounds</h3><p>Scenario — drift · Lanes — 35 · Signal delay (ticks) — 0</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  03"><table><tr><th>Detector</th><th>Risk caught</th><th>Unneeded</th><th>Missed</th></tr><tr><td>TabPFN</td><td>130</td><td>6</td><td>5</td></tr><tr><td>rule</td><td>99</td><td>0</td><td>36</td></tr></table></div><p>With 35 lanes, the model catches 130 of 135 exposures. Extra checks on safe parcels rise as well.</p>
+<h3>1:10 · Eight inspection rounds</h3><p>Scenario — drift · Lanes — 12 · Signal delay (ticks) — 8</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  04"><table><tr><th>Detector</th><th>Risk caught</th><th>Unneeded</th><th>Missed</th></tr><tr><td>TabPFN</td><td>69</td><td>3</td><td>66</td></tr><tr><td>rule</td><td>55</td><td>0</td><td>80</td></tr></table></div><p>Restore twelve lanes and delay both signals by eight ticks. Compare the gap with immediate delivery.</p>
+<h3>1:24 · Eight inspection rounds</h3><p>Scenario — mixed · Lanes — 12 · Signal delay (ticks) — 8</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  05"><table><tr><th>Detector</th><th>Risk caught</th><th>Unneeded</th><th>Missed</th></tr><tr><td>TabPFN</td><td>75</td><td>0</td><td>109</td></tr><tr><td>rule</td><td>74</td><td>0</td><td>110</td></tr></table></div><p>Hold the delay fixed and change to mixed faults. Just one additional exposure is caught.</p>
+<h3>1:38 · Eight inspection rounds</h3><p>Scenario — mixed · Lanes — 12 · Signal delay (ticks) — 0</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  06"><table><tr><th>Detector</th><th>Risk caught</th><th>Unneeded</th><th>Missed</th></tr><tr><td>TabPFN</td><td>82</td><td>0</td><td>102</td></tr><tr><td>rule</td><td>78</td><td>0</td><td>106</td></tr></table></div><p>Remove the delay on mixed faults. The gap rises to four while both policies avoid unnecessary checks.</p>
+<h3>1:52 · Does a late warning still help?</h3><div class="scroll" tabindex="0" role="region" aria-label="Follow-up"><table><tr><th>Scenario</th><th>Lag (ticks)</th><th>Model hits</th><th>Rule hits</th><th>Extra checks on safe parcels</th><th>Extra hits</th></tr><tr><td>drift</td><td>0</td><td>74</td><td>63</td><td>3</td><td>11</td></tr><tr><td>drift</td><td>8</td><td>69</td><td>55</td><td>3</td><td>14</td></tr><tr><td>drift</td><td>16</td><td>62</td><td>51</td><td>3</td><td>11</td></tr><tr><td>drift</td><td>32</td><td>51</td><td>39</td><td>2</td><td>12</td></tr><tr><td>mixed</td><td>0</td><td>82</td><td>78</td><td>0</td><td>4</td></tr></table></div><p>With 0.8 seconds of delay, the model caught 14 extra at-risk parcels under drift but only one extra under mixed faults.</p>
+<h3>2:06 · Reading the comparison</h3><div class="scroll" tabindex="0" role="region" aria-label="Evidence"><table><tr><th>Scenario</th><th>Lag (ticks)</th><th>Model hits</th><th>Rule hits</th><th>Extra checks on safe parcels</th><th>Extra hits</th></tr><tr><td>drift</td><td>32</td><td>51</td><td>39</td><td>2</td><td>12</td></tr><tr><td>mixed</td><td>0</td><td>82</td><td>78</td><td>0</td><td>4</td></tr><tr><td>mixed</td><td>8</td><td>75</td><td>74</td><td>0</td><td>1</td></tr><tr><td>mixed</td><td>16</td><td>70</td><td>66</td><td>0</td><td>4</td></tr><tr><td>mixed</td><td>32</td><td>58</td><td>54</td><td>0</td><td>4</td></tr></table></div><p>Twelve lanes and eight rounds with the same fault timeline. A tick lasts 0.1 simulated seconds. Only the availability of the signal is delayed. This fixed replay cannot measure how inspections might change later faults.</p>
+<h3>2:20 · What the replay measures</h3><p>Each arm can generate one parcel every 16 ticks. A signal stays active and the least recently inspected arm goes first.</p><p>Test the warning delay your line can sustain. This replay holds the fault timeline fixed.</p>
+<h3>2:34 · Which parcel deserves the next inspection?</h3><p>Open the replay below the player. Change one setting, compare the result, then reset. The code link includes reproduction instructions.</p><p>With 0.8 seconds of delay, the model caught 14 extra at-risk parcels under drift but only one extra under mixed faults.</p>
+</details>
     <aside id="lab" data-project="inspection">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>

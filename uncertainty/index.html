@@ -22,17 +22,34 @@
       muted
       preload="auto"
       aria-label="Nine more correct demonstration"
-      src="demo.mp4"
+      src="walkthrough.mp4"
     >
       Download the video below.
     </video>
+    <div class="chapters" aria-label="Video chapters" role="group"><button type="button" data-time="0">0:00 &nbsp; Question</button><button type="button" data-time="28">0:28 &nbsp; Replay</button><button type="button" data-time="112">1:52 &nbsp; Results</button><button type="button" data-time="140">2:20 &nbsp; Limits</button></div>
+    <p>Silent walkthrough · 2:48 &nbsp; / &nbsp; <a href="demo.mp4">Watch the short version</a></p>
+    <script defer src="../chapters.js"></script>
     <nav>
       <a
         href="https://github.com/himanshu748/tabpfn-workshop/tree/main/uncertainty"
         >View code and run instructions</a
-      ><a href="demo.mp4" download>Download MP4</a
+      ><a href="walkthrough.mp4" download>Download full video</a
       ><a href="../">All 18 projects</a>
     </nav>
+    <details><summary>Read the full transcript and tables</summary>
+<h3>0:00 · Do nine extra answers settle the question?</h3><p>Nine more correct</p><p>TabPFN-4 Thinking gained nine net correct answers on 8,000 Covertype rows. Aggregate accuracy hides which examples changed.</p>
+<h3>0:14 · Could the same gain come from different mistakes?</h3><p>Starting settings</p><p>Dataset — covertype · Share of possible reversals (%) — 0</p><p>The exact paired test uses only disagreements. Hold both accuracy totals fixed and change the possible overlap between errors.</p>
+<h3>0:28 · Two-sided exact p = 0.003906</h3><p>Dataset — covertype · Share of possible reversals (%) — 0</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  01"><table><tr><th>Medium only</th><th>Off only</th><th>Both correct</th><th>Both wrong</th></tr><tr><td>9</td><td>0</td><td>7741</td><td>250</td></tr></table></div><p>Start with nine wins and no reversals. This gives the strongest possible evidence for medium Thinking.</p>
+<h3>0:42 · Two-sided exact p = 0.063568</h3><p>Dataset — covertype · Share of possible reversals (%) — 2</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  02"><table><tr><th>Medium only</th><th>Off only</th><th>Both correct</th><th>Both wrong</th></tr><tr><td>14</td><td>5</td><td>7736</td><td>245</td></tr></table></div><p>Add five reversals. Fourteen wins preserve the same net gain, but the two-sided p-value now exceeds 0.05.</p>
+<h3>0:56 · Two-sided exact p = 0.619207</h3><p>Dataset — covertype · Share of possible reversals (%) — 50</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  03"><table><tr><th>Medium only</th><th>Off only</th><th>Both correct</th><th>Both wrong</th></tr><tr><td>134</td><td>125</td><td>7616</td><td>125</td></tr></table></div><p>Move halfway across the feasible range. Most disagreements now cancel each other out.</p>
+<h3>1:10 · Two-sided exact p = 0.722932</h3><p>Dataset — covertype · Share of possible reversals (%) — 100</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  04"><table><tr><th>Medium only</th><th>Off only</th><th>Both correct</th><th>Both wrong</th></tr><tr><td>259</td><td>250</td><td>7491</td><td>0</td></tr></table></div><p>At maximum disagreement there are 259 fixes and 250 regressions. The accuracy gain remains nine examples.</p>
+<h3>1:24 · Two-sided exact p = 0.250000</h3><p>Dataset — adult · Share of possible reversals (%) — 0</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  05"><table><tr><th>Medium only</th><th>Off only</th><th>Both correct</th><th>Both wrong</th></tr><tr><td>3</td><td>0</td><td>4384</td><td>613</td></tr></table></div><p>Adult has a net gain of three. Even the most favorable pairing gives a p-value of 0.25.</p>
+<h3>1:38 · Two-sided exact p = 0.954509</h3><p>Dataset — adult · Share of possible reversals (%) — 100</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  06"><table><tr><th>Medium only</th><th>Off only</th><th>Both correct</th><th>Both wrong</th></tr><tr><td>616</td><td>613</td><td>3771</td><td>0</td></tr></table></div><p>At the opposite extreme, 616 fixes coexist with 613 reversals. The original accuracy summaries allow both extremes.</p>
+<h3>1:52 · How few reversals would change the conclusion?</h3><div class="scroll" tabindex="0" role="region" aria-label="Follow-up"><table><tr><th>Dataset</th><th>Cutoff</th><th>Net gain</th><th>Last passing losses</th><th>First failing losses</th><th>Exact p</th></tr><tr><td>covertype</td><td>0.05</td><td>9</td><td>4</td><td>5</td><td>0.06357</td></tr><tr><td>covertype</td><td>0.025</td><td>9</td><td>2</td><td>3</td><td>0.03516</td></tr><tr><td>covertype</td><td>0.01</td><td>9</td><td>0</td><td>1</td><td>0.01172</td></tr><tr><td>adult</td><td>0.05</td><td>3</td><td>None</td><td>0</td><td>0.25</td></tr><tr><td>adult</td><td>0.025</td><td>3</td><td>None</td><td>0</td><td>0.25</td></tr></table></div><p>Five reversals would push the Covertype exact p-value above 0.05 even with nine net gains. Without paired predictions the result is unresolved.</p>
+<h3>2:06 · Reading the comparison</h3><div class="scroll" tabindex="0" role="region" aria-label="Evidence"><table><tr><th>Dataset</th><th>Cutoff</th><th>Net gain</th><th>Last passing losses</th><th>First failing losses</th><th>Exact p</th></tr><tr><td>covertype</td><td>0.025</td><td>9</td><td>2</td><td>3</td><td>0.03516</td></tr><tr><td>covertype</td><td>0.01</td><td>9</td><td>0</td><td>1</td><td>0.01172</td></tr><tr><td>adult</td><td>0.05</td><td>3</td><td>None</td><td>0</td><td>0.25</td></tr><tr><td>adult</td><td>0.025</td><td>3</td><td>None</td><td>0</td><td>0.25</td></tr><tr><td>adult</td><td>0.01</td><td>3</td><td>None</td><td>0</td><td>0.25</td></tr></table></div><p>Losses are examples that off gets right and medium gets wrong. The reported p is the two-sided exact sign test at the first failing overlap. Paired predictions were not recorded, so these are sensitivity limits.</p>
+<h3>2:20 · What the replay measures</h3><p>A possible pairing of the same margins. The actual overlap is unknown. Move the slider to vary how often thinking reverses a correct answer.</p><p>Save paired predictions in future runs. Only those predictions can identify which overlap actually occurred.</p>
+<h3>2:34 · Do nine extra answers settle the question?</h3><p>Open the replay below the player. Change one setting, compare the result, then reset. The code link includes reproduction instructions.</p><p>Five reversals would push the Covertype exact p-value above 0.05 even with nine net gains. Without paired predictions the result is unresolved.</p>
+</details>
     <aside id="lab" data-project="uncertainty">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>

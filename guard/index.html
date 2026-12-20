@@ -22,16 +22,33 @@
       muted
       preload="auto"
       aria-label="Label correction guard demonstration"
-      src="demo.mp4"
+      src="walkthrough.mp4"
     >
       Download the video below.
     </video>
+    <div class="chapters" aria-label="Video chapters" role="group"><button type="button" data-time="0">0:00 &nbsp; Question</button><button type="button" data-time="28">0:28 &nbsp; Replay</button><button type="button" data-time="112">1:52 &nbsp; Results</button><button type="button" data-time="140">2:20 &nbsp; Limits</button></div>
+    <p>Silent walkthrough · 2:48 &nbsp; / &nbsp; <a href="demo.mp4">Watch the short version</a></p>
+    <script defer src="../chapters.js"></script>
     <nav>
       <a href="https://github.com/himanshu748/tabpfn-workshop/tree/main/guard"
         >View code and run instructions</a
-      ><a href="demo.mp4" download>Download MP4</a
+      ><a href="walkthrough.mp4" download>Download full video</a
       ><a href="../">All 18 projects</a>
     </nav>
+    <details><summary>Read the full transcript and tables</summary>
+<h3>0:00 · Could a single corrected label erase the lead?</h3><p>Label correction guard</p><p>Thinking Compass recorded predictions with Thinking off and medium. Hold the predictions fixed and allow test labels to change.</p>
+<h3>0:14 · Stress test the lead</h3><p>Starting settings</p><p>Dataset — covertype · Labels corrected — 2</p><p>A classification correction can take one correct answer from the leader and give one to its rival. Subtract two per edit for a conservative floor.</p>
+<h3>0:28 · 1 mode retains a guaranteed lead</h3><p>Dataset — covertype · Labels corrected — 2</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  01"><table><tr><th>Mode</th><th>Gain</th><th>Floor</th><th>Decision</th></tr><tr><td>medium</td><td>9.000</td><td>5.000</td><td>Pass</td></tr></table></div><p>Start with a nine-answer lead on Covertype. Two corrections can remove at most four answers from that margin.</p>
+<h3>0:42 · 1 mode retains a guaranteed lead</h3><p>Dataset — covertype · Labels corrected — 4</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  02"><table><tr><th>Mode</th><th>Gain</th><th>Floor</th><th>Decision</th></tr><tr><td>medium</td><td>9.000</td><td>1.000</td><td>Pass</td></tr></table></div><p>Four edits still leave at least one net correct prediction in favor of medium.</p>
+<h3>0:56 · 0 modes retain a guaranteed lead</h3><p>Dataset — covertype · Labels corrected — 5</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  03"><table><tr><th>Mode</th><th>Gain</th><th>Floor</th><th>Decision</th></tr><tr><td>medium</td><td>9.000</td><td>-1.000</td><td>Review</td></tr></table></div><p>A fifth edit breaks the guarantee. This tells us what the bound permits, not which labels are wrong.</p>
+<h3>1:10 · 1 mode retains a guaranteed lead</h3><p>Dataset — adult · Labels corrected — 1</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  04"><table><tr><th>Mode</th><th>Gain</th><th>Floor</th><th>Decision</th></tr><tr><td>medium</td><td>3.000</td><td>1.000</td><td>Pass</td></tr></table></div><p>Adult begins with three extra correct answers. One edit still leaves a positive floor.</p>
+<h3>1:24 · 0 modes retain a guaranteed lead</h3><p>Dataset — adult · Labels corrected — 2</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  05"><table><tr><th>Mode</th><th>Gain</th><th>Floor</th><th>Decision</th></tr><tr><td>medium</td><td>3.000</td><td>-1.000</td><td>Review</td></tr></table></div><p>A second edit removes that protection. The original accuracy difference has not changed.</p>
+<h3>1:38 · 0 modes retain a guaranteed lead</h3><p>Dataset — california-housing · Labels corrected — 1</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  06"><table><tr><th>Mode</th><th>Gain</th><th>Floor</th><th>Decision</th></tr><tr><td>mini</td><td>4.474</td><td>-45.727</td><td>Review</td></tr><tr><td>micro</td><td>4.474</td><td>-45.727</td><td>Review</td></tr><tr><td>medium</td><td>4.475</td><td>-45.726</td><td>Review</td></tr></table></div><p>Housing uses squared error. Bounding labels and predictions between 0 and 5.01 gives no one-edit guarantee.</p>
+<h3>1:52 · How much of the gain survives an audit?</h3><div class="scroll" tabindex="0" role="region" aria-label="Follow-up"><table><tr><th>Dataset</th><th>Mode</th><th>Initial gain</th><th>Safe edits</th><th>Floor at 2</th><th>Floor at 5</th></tr><tr><td>covertype</td><td>medium</td><td>9</td><td>4</td><td>5</td><td>-1</td></tr><tr><td>adult</td><td>medium</td><td>3</td><td>1</td><td>-1</td><td>-7</td></tr><tr><td>california-housing</td><td>mini</td><td>4.474</td><td>0</td><td>-95.927</td><td>-246.527</td></tr><tr><td>california-housing</td><td>micro</td><td>4.474</td><td>0</td><td>-95.927</td><td>-246.527</td></tr><tr><td>california-housing</td><td>medium</td><td>4.475</td><td>0</td><td>-95.926</td><td>-246.526</td></tr></table></div><p>The Covertype gain survives any four corrected labels. Adult survives one. With the stated housing bounds, even one edit could erase the guarantee.</p>
+<h3>2:06 · Reading the comparison</h3><div class="scroll" tabindex="0" role="region" aria-label="Evidence"><table><tr><th>Dataset</th><th>Mode</th><th>Initial gain</th><th>Safe edits</th><th>Floor at 2</th><th>Floor at 5</th></tr><tr><td>covertype</td><td>medium</td><td>9</td><td>4</td><td>5</td><td>-1</td></tr><tr><td>adult</td><td>medium</td><td>3</td><td>1</td><td>-1</td><td>-7</td></tr><tr><td>california-housing</td><td>mini</td><td>4.474</td><td>0</td><td>-95.927</td><td>-246.527</td></tr><tr><td>california-housing</td><td>micro</td><td>4.474</td><td>0</td><td>-95.927</td><td>-246.527</td></tr><tr><td>california-housing</td><td>medium</td><td>4.475</td><td>0</td><td>-95.926</td><td>-246.526</td></tr></table></div><p>Classification gains count correct answers. Housing gains are reductions in summed squared error assuming labels and predictions in [0, 5.01]. A nonpositive floor leaves the outcome uncertain. It does not establish that Thinking loses.</p>
+<h3>2:20 · What the replay measures</h3><p>Each corrected label can erase at most two correct-answer differences.</p><p>Use this bound to prioritize a label audit. Check the actual edited rows before changing a model.</p>
+<h3>2:34 · Could a single corrected label erase the lead?</h3><p>Open the replay below the player. Change one setting, compare the result, then reset. The code link includes reproduction instructions.</p><p>The Covertype gain survives any four corrected labels. Adult survives one. With the stated housing bounds, even one edit could erase the guarantee.</p>
+</details>
     <aside id="lab" data-project="guard">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>

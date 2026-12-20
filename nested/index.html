@@ -10,7 +10,7 @@
       <a href="../">TABPFN WORKSHOP</a><span>HIMANSHU KUMAR / ADVENT 2026</span>
     </header>
     <h1>NestedRel</h1>
-    <small>DOOR 15 &nbsp; / &nbsp; 27-second results walkthrough</small> &nbsp;
+    <small>DOOR 15 &nbsp; / &nbsp; Full walkthrough · 2 min 48 s</small> &nbsp;
     <a href="#lab">Try the replay ↓</a> &nbsp;
     <a href="#study">See results ↓</a>
     <video
@@ -19,16 +19,33 @@
       muted
       preload="auto"
       aria-label="NestedRel demonstration"
-      src="demo.mp4"
+      src="walkthrough.mp4"
     >
       Download the video below.
     </video>
+    <div class="chapters" aria-label="Video chapters" role="group"><button type="button" data-time="0">0:00 &nbsp; Question</button><button type="button" data-time="28">0:28 &nbsp; Replay</button><button type="button" data-time="112">1:52 &nbsp; Results</button><button type="button" data-time="140">2:20 &nbsp; Limits</button></div>
+    <p>Silent walkthrough · 2:48 &nbsp; / &nbsp; <a href="demo.mp4">Watch the short version</a></p>
+    <script defer src="../chapters.js"></script>
     <nav>
       <a href="https://github.com/himanshu748/tabpfn-rel-nested-gharchive"
         >View code and run instructions</a
-      ><a href="demo.mp4" download>Download MP4</a
+      ><a href="walkthrough.mp4" download>Download full video</a
       ><a href="../">All 18 projects</a>
     </nav>
+    <details><summary>Read the full transcript and tables</summary>
+<h3>0:00 · Can the contents of a push predict the next one?</h3><p>NestedRel</p><p>From 884,273 GH Archive events, keep complete histories for a deterministic 10% sample of repositories. The slice contains 70,001 events.</p>
+<h3>0:14 · What changes when the rows are linked?</h3><p>Starting settings</p><p>Metric — Average precision</p><p>NestedRel turns arrays into linked child tables. Each of 59,927 commit rows retains a parent link, timestamp and position for TabPFN-Rel.</p>
+<h3>0:28 · nested · 0.7873</h3><p>Metric — Average precision</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  01"><table><tr><th>View</th><th>AP</th><th>ROC AUC</th><th>Extra inputs</th></tr><tr><td>nested</td><td>0.7873</td><td>0.8828</td><td>child_text, children</td></tr><tr><td>all</td><td>0.7843</td><td>0.8816</td><td>child_text, children, parent_text</td></tr><tr><td>structure</td><td>0.7820</td><td>0.8798</td><td>children</td></tr><tr><td>scalar</td><td>0.7819</td><td>0.8810</td><td>parent_text</td></tr><tr><td>events</td><td>0.7766</td><td>0.8766</td><td>None</td></tr></table></div><p>Start with events alone. Among 2,223 recently active repositories, 551 pushed again in the next half hour.</p>
+<h3>0:42 · nested · 0.7873</h3><p>Metric — Average precision</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  02"><table><tr><th>View</th><th>AP</th><th>ROC AUC</th><th>Extra inputs</th></tr><tr><td>nested</td><td>0.7873</td><td>0.8828</td><td>child_text, children</td></tr><tr><td>all</td><td>0.7843</td><td>0.8816</td><td>child_text, children, parent_text</td></tr><tr><td>structure</td><td>0.7820</td><td>0.8798</td><td>children</td></tr><tr><td>scalar</td><td>0.7819</td><td>0.8810</td><td>parent_text</td></tr><tr><td>events</td><td>0.7766</td><td>0.8766</td><td>None</td></tr></table></div><p>Add linked structure while withholding child text. This isolates the contribution of the relationships.</p>
+<h3>0:56 · nested · 0.7873</h3><p>Metric — Average precision</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  03"><table><tr><th>View</th><th>AP</th><th>ROC AUC</th><th>Extra inputs</th></tr><tr><td>nested</td><td>0.7873</td><td>0.8828</td><td>child_text, children</td></tr><tr><td>all</td><td>0.7843</td><td>0.8816</td><td>child_text, children, parent_text</td></tr><tr><td>structure</td><td>0.7820</td><td>0.8798</td><td>children</td></tr><tr><td>scalar</td><td>0.7819</td><td>0.8810</td><td>parent_text</td></tr><tr><td>events</td><td>0.7766</td><td>0.8766</td><td>None</td></tr></table></div><p>Now include lexical features from the child records. Average precision reaches its highest value.</p>
+<h3>1:10 · nested · 0.7873</h3><p>Metric — Average precision</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  04"><table><tr><th>View</th><th>AP</th><th>ROC AUC</th><th>Extra inputs</th></tr><tr><td>nested</td><td>0.7873</td><td>0.8828</td><td>child_text, children</td></tr><tr><td>all</td><td>0.7843</td><td>0.8816</td><td>child_text, children, parent_text</td></tr><tr><td>structure</td><td>0.7820</td><td>0.8798</td><td>children</td></tr><tr><td>scalar</td><td>0.7819</td><td>0.8810</td><td>parent_text</td></tr><tr><td>events</td><td>0.7766</td><td>0.8766</td><td>None</td></tr></table></div><p>Keep only scalar parent text features alongside events. They recover some of the gain without the linked tables.</p>
+<h3>1:24 · nested · 0.7873</h3><p>Metric — Average precision</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  05"><table><tr><th>View</th><th>AP</th><th>ROC AUC</th><th>Extra inputs</th></tr><tr><td>nested</td><td>0.7873</td><td>0.8828</td><td>child_text, children</td></tr><tr><td>all</td><td>0.7843</td><td>0.8816</td><td>child_text, children, parent_text</td></tr><tr><td>structure</td><td>0.7820</td><td>0.8798</td><td>children</td></tr><tr><td>scalar</td><td>0.7819</td><td>0.8810</td><td>parent_text</td></tr><tr><td>events</td><td>0.7766</td><td>0.8766</td><td>None</td></tr></table></div><p>Expose the parent text alongside child features. Both ranking scores fall slightly from the nested view.</p>
+<h3>1:38 · nested · 0.8828</h3><p>Metric — ROC AUC</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  06"><table><tr><th>View</th><th>AP</th><th>ROC AUC</th><th>Extra inputs</th></tr><tr><td>nested</td><td>0.7873</td><td>0.8828</td><td>child_text, children</td></tr><tr><td>all</td><td>0.7843</td><td>0.8816</td><td>child_text, children, parent_text</td></tr><tr><td>scalar</td><td>0.7819</td><td>0.8810</td><td>parent_text</td></tr><tr><td>structure</td><td>0.7820</td><td>0.8798</td><td>children</td></tr><tr><td>events</td><td>0.7766</td><td>0.8766</td><td>None</td></tr></table></div><p>Switch the ranking to ROC AUC. The same representation wins, ahead of the hand-built LightGBM reference at 0.8642.</p>
+<h3>1:52 · Which relationships actually help?</h3><div class="scroll" tabindex="0" role="region" aria-label="Follow-up"><table><tr><th>View</th><th>AP</th><th>Δ AP (pp)</th><th>ROC AUC</th><th>Δ AUC (pp)</th></tr><tr><td>events</td><td>0.7766</td><td>0.0</td><td>0.8766</td><td>0.0</td></tr><tr><td>structure</td><td>0.782</td><td>0.54</td><td>0.8798</td><td>0.32</td></tr><tr><td>nested</td><td>0.7873</td><td>1.07</td><td>0.8828</td><td>0.62</td></tr><tr><td>scalar</td><td>0.7819</td><td>0.53</td><td>0.881</td><td>0.44</td></tr><tr><td>all</td><td>0.7843</td><td>0.77</td><td>0.8816</td><td>0.5</td></tr></table></div><p>Adding child structure improved average precision by 0.54 percentage points. Adding child text raised the gain to 1.07 points. Adding parent text then reduced it.</p>
+<h3>2:06 · Reading the comparison</h3><div class="scroll" tabindex="0" role="region" aria-label="Evidence"><table><tr><th>View</th><th>AP</th><th>Δ AP (pp)</th><th>ROC AUC</th><th>Δ AUC (pp)</th></tr><tr><td>events</td><td>0.7766</td><td>0.0</td><td>0.8766</td><td>0.0</td></tr><tr><td>structure</td><td>0.782</td><td>0.54</td><td>0.8798</td><td>0.32</td></tr><tr><td>nested</td><td>0.7873</td><td>1.07</td><td>0.8828</td><td>0.62</td></tr><tr><td>scalar</td><td>0.7819</td><td>0.53</td><td>0.881</td><td>0.44</td></tr><tr><td>all</td><td>0.7843</td><td>0.77</td><td>0.8816</td><td>0.5</td></tr></table></div><p>Differences use the events-only view as the reference. Adding parent text to the nested view lowered both scores. This is one time anchor, so the comparison does not establish stability over time.</p>
+<h3>2:20 · What the replay measures</h3><p>One GH Archive anchor at 05:00 UTC. Of 2,223 active repositories, 551 pushed in the next 30 minutes. The view filter is a simulation of input permissions.</p><p>Repeat with later time anchors before generalizing. This comparison is anchored at 05:00 UTC on 2 January 2024.</p>
+<h3>2:34 · Can the contents of a push predict the next one?</h3><p>Open the replay below the player. Change one setting, compare the result, then reset. The code link includes reproduction instructions.</p><p>Adding child structure improved average precision by 0.54 percentage points. Adding child text raised the gain to 1.07 points. Adding parent text then reduced it.</p>
+</details>
     <aside id="lab" data-project="nested">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>

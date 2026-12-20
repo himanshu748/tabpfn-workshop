@@ -301,3 +301,16 @@ th:first-child {
     padding: 8px 2px;
   }
 }
+.chapters {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.chapters button { margin: 0; color: #89efd9; font-size: 15px; }
+.chapters button:hover, .chapters button:focus-visible {
+  background: #164252;
+  border-color: #89efd9;
+}
+@media (max-width: 680px) {
+  .chapters { grid-template-columns: repeat(2, 1fr); }
+}

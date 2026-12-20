@@ -10,7 +10,7 @@
       <a href="../">TABPFN WORKSHOP</a><span>HIMANSHU KUMAR / ADVENT 2026</span>
     </header>
     <h1>Scale Atlas</h1>
-    <small>DOOR 01 &nbsp; / &nbsp; 27-second results walkthrough</small> &nbsp;
+    <small>DOOR 01 &nbsp; / &nbsp; Full walkthrough · 2 min 48 s</small> &nbsp;
     <a href="#lab">Try the replay ↓</a> &nbsp;
     <a href="#study">See results ↓</a>
     <video
@@ -19,16 +19,33 @@
       muted
       preload="auto"
       aria-label="Scale Atlas demonstration"
-      src="demo.mp4"
+      src="walkthrough.mp4"
     >
       Download the video below.
     </video>
+    <div class="chapters" aria-label="Video chapters" role="group"><button type="button" data-time="0">0:00 &nbsp; Question</button><button type="button" data-time="28">0:28 &nbsp; Replay</button><button type="button" data-time="112">1:52 &nbsp; Results</button><button type="button" data-time="140">2:20 &nbsp; Limits</button></div>
+    <p>Silent walkthrough · 2:48 &nbsp; / &nbsp; <a href="demo.mp4">Watch the short version</a></p>
+    <script defer src="../chapters.js"></script>
     <nav>
       <a href="https://github.com/himanshu748/tabpfn4-scale-atlas"
         >View code and run instructions</a
-      ><a href="demo.mp4" download>Download MP4</a
+      ><a href="walkthrough.mp4" download>Download full video</a
       ><a href="../">All 18 projects</a>
     </nav>
+    <details><summary>Read the full transcript and tables</summary>
+<h3>0:00 · Would you wait another minute for 32 answers?</h3><p>Scale Atlas</p><p>Predict tips of at least 20% on NYC yellow taxi card trips. Hold the same 20,000 later rides aside while the training context grows.</p>
+<h3>0:14 · How much context fits?</h3><p>Starting settings</p><p>Holdout — month · Seconds available — 3</p><p>Choose the highest recorded TabPFN-4 ROC AUC that fits a deadline. Full-data LightGBM scored 0.7957 on the monthly split.</p>
+<h3>0:28 · No recorded run fits</h3><p>Holdout — month · Seconds available — 3</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  01"><table><tr><th>Context</th><th>ROC AUC</th><th>Seconds</th></tr><tr><td>25,000</td><td>0.7904</td><td>3.89</td></tr><tr><td>100,000</td><td>0.7972</td><td>5.98</td></tr><tr><td>500,000</td><td>0.8027</td><td>27.03</td></tr><tr><td>1,736,579</td><td>0.8030</td><td>100.79</td></tr></table></div><p>Three seconds excludes even the smallest measured context. The replay refuses to extrapolate.</p>
+<h3>0:42 · 25,000 rows · 0.7904 AUC</h3><p>Holdout — month · Seconds available — 4</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  02"><table><tr><th>Context</th><th>ROC AUC</th><th>Seconds</th></tr><tr><td>25,000</td><td>0.7904</td><td>3.89</td></tr><tr><td>100,000</td><td>0.7972</td><td>5.98</td></tr><tr><td>500,000</td><td>0.8027</td><td>27.03</td></tr><tr><td>1,736,579</td><td>0.8030</td><td>100.79</td></tr></table></div><p>One more second lets the 25,000-row run finish. This is the first feasible point on the curve.</p>
+<h3>0:56 · 100,000 rows · 0.7972 AUC</h3><p>Holdout — month · Seconds available — 6</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  03"><table><tr><th>Context</th><th>ROC AUC</th><th>Seconds</th></tr><tr><td>25,000</td><td>0.7904</td><td>3.89</td></tr><tr><td>100,000</td><td>0.7972</td><td>5.98</td></tr><tr><td>500,000</td><td>0.8027</td><td>27.03</td></tr><tr><td>1,736,579</td><td>0.8030</td><td>100.79</td></tr></table></div><p>Six seconds buys 100,000 examples. This run already edges past the full LightGBM reference on AUC.</p>
+<h3>1:10 · 500,000 rows · 0.8027 AUC</h3><p>Holdout — month · Seconds available — 30</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  04"><table><tr><th>Context</th><th>ROC AUC</th><th>Seconds</th></tr><tr><td>25,000</td><td>0.7904</td><td>3.89</td></tr><tr><td>100,000</td><td>0.7972</td><td>5.98</td></tr><tr><td>500,000</td><td>0.8027</td><td>27.03</td></tr><tr><td>1,736,579</td><td>0.8030</td><td>100.79</td></tr></table></div><p>At half a million rides the model approaches its best score while using about 542,000 tokens.</p>
+<h3>1:24 · 1,736,579 rows · 0.8030 AUC</h3><p>Holdout — month · Seconds available — 101</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  05"><table><tr><th>Context</th><th>ROC AUC</th><th>Seconds</th></tr><tr><td>25,000</td><td>0.7904</td><td>3.89</td></tr><tr><td>100,000</td><td>0.7972</td><td>5.98</td></tr><tr><td>500,000</td><td>0.8027</td><td>27.03</td></tr><tr><td>1,736,579</td><td>0.8030</td><td>100.79</td></tr></table></div><p>Using all 1,736,579 rides consumes about 2.05 million tokens for a further 0.0003 AUC.</p>
+<h3>1:38 · 100,000 rows · 0.7841 AUC</h3><p>Holdout — week · Seconds available — 30</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  06"><table><tr><th>Context</th><th>ROC AUC</th><th>Seconds</th></tr><tr><td>25,000</td><td>0.7801</td><td>6.61</td></tr><tr><td>100,000</td><td>0.7841</td><td>12.96</td></tr><tr><td>399,656</td><td>0.7876</td><td>49.31</td></tr></table></div><p>Switch to the weekly experiment. Different data and hardware mean a different curve under the same 30-second limit.</p>
+<h3>1:52 · What did the last rows buy?</h3><div class="scroll" tabindex="0" role="region" aria-label="Follow-up"><table><tr><th>Window</th><th>Sample</th><th>Extra correct</th><th>Extra sec</th><th>Sec per net gain</th></tr><tr><td>week</td><td>25,000</td><td>106</td><td>42.7</td><td>0.4</td></tr><tr><td>week</td><td>100,000</td><td>26</td><td>36.35</td><td>1.4</td></tr><tr><td>month</td><td>25,000</td><td>117</td><td>96.9</td><td>0.83</td></tr><tr><td>month</td><td>100,000</td><td>61</td><td>94.81</td><td>1.55</td></tr><tr><td>month</td><td>500,000</td><td>32</td><td>73.76</td><td>2.31</td></tr></table></div><p>Going from 500,000 rows to the full month added 32 correct answers on 20,000 trips and took 73.76 extra seconds.</p>
+<h3>2:06 · Reading the comparison</h3><div class="scroll" tabindex="0" role="region" aria-label="Evidence"><table><tr><th>Window</th><th>Sample</th><th>Extra correct</th><th>Extra sec</th><th>Sec per net gain</th></tr><tr><td>week</td><td>25,000</td><td>106</td><td>42.7</td><td>0.4</td></tr><tr><td>week</td><td>100,000</td><td>26</td><td>36.35</td><td>1.4</td></tr><tr><td>month</td><td>25,000</td><td>117</td><td>96.9</td><td>0.83</td></tr><tr><td>month</td><td>100,000</td><td>61</td><td>94.81</td><td>1.55</td></tr><tr><td>month</td><td>500,000</td><td>32</td><td>73.76</td><td>2.31</td></tr></table></div><p>Each row compares a sample to the full window on the same 20,000 later trips. The last column divides added wall time by net additional correct answers. Timings are single runs on different hardware across windows.</p>
+<h3>2:20 · What the replay measures</h3><p>Best observed TabPFN-4 AUC within budget on 20,000 later trips. 4 vCPUs and 16.8 GB RAM. Timings include service variability.</p><p>Try a deadline near 27 seconds. Treat the recorded wall times as observations, not service guarantees.</p>
+<h3>2:34 · Would you wait another minute for 32 answers?</h3><p>Open the replay below the player. Change one setting, compare the result, then reset. The code link includes reproduction instructions.</p><p>Going from 500,000 rows to the full month added 32 correct answers on 20,000 trips and took 73.76 extra seconds.</p>
+</details>
     <aside id="lab" data-project="atlas">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>

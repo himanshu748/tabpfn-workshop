@@ -711,7 +711,7 @@ function alarms(scenario, x, y) {
       fmt(x / 10, 1) + " simulated seconds",
       ["Detector", "Flagged faults", "Early or false", "Unflagged faults"],
       rows,
-      "Cumulative first warnings by joint. An early warning counts as a flagged fault once that fault starts. The video uses a different rule requiring two consecutive warnings.",
+      "Cumulative first warnings by joint. An early warning counts as a flagged fault once that fault starts. The failover controller requires two consecutive warnings.",
     );
   }
   if (key === "inspection") {

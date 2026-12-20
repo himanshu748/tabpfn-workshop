@@ -22,16 +22,33 @@
       muted
       preload="auto"
       aria-label="Tabby Senses demonstration"
-      src="demo.mp4"
+      src="walkthrough.mp4"
     >
       Download the video below.
     </video>
+    <div class="chapters" aria-label="Video chapters" role="group"><button type="button" data-time="0">0:00 &nbsp; Question</button><button type="button" data-time="28">0:28 &nbsp; Replay</button><button type="button" data-time="112">1:52 &nbsp; Results</button><button type="button" data-time="140">2:20 &nbsp; Limits</button></div>
+    <p>Silent walkthrough · 2:48 &nbsp; / &nbsp; <a href="demo.mp4">Watch the short version</a></p>
+    <script defer src="../chapters.js"></script>
     <nav>
       <a href="https://github.com/himanshu748/tabby-senses-lab"
         >View code and run instructions</a
-      ><a href="demo.mp4" download>Download MP4</a
+      ><a href="walkthrough.mp4" download>Download full video</a
       ><a href="../">All 18 projects</a>
     </nav>
+    <details><summary>Read the full transcript and tables</summary>
+<h3>0:00 · When should a robot distrust its encoder?</h3><p>Tabby Senses</p><p>A simulated UR5e sorter monitors six joints. TabPFN uses the last half-second of motion to spot a drifting primary encoder.</p>
+<h3>0:14 · Scrub through the first warnings</h3><p>Starting settings</p><p>Scenario — drift · Simulation tick (0.1 s) — 20</p><p>Compare the first warning from each detector. The controller needs two consecutive warnings before it switches a joint to backup.</p>
+<h3>0:28 · 2.0 simulated seconds</h3><p>Scenario — drift · Simulation tick (0.1 s) — 20</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  01"><table><tr><th>Detector</th><th>Flagged faults</th><th>Early or false</th><th>Unflagged faults</th></tr><tr><td>TabPFN</td><td>2</td><td>0</td><td>0</td></tr><tr><td>rule</td><td>0</td><td>0</td><td>2</td></tr></table></div><p>At two seconds the model has flagged both drift faults seen so far. The threshold has yet to fire.</p>
+<h3>0:42 · 4.0 simulated seconds</h3><p>Scenario — drift · Simulation tick (0.1 s) — 40</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  02"><table><tr><th>Detector</th><th>Flagged faults</th><th>Early or false</th><th>Unflagged faults</th></tr><tr><td>TabPFN</td><td>10</td><td>0</td><td>2</td></tr><tr><td>rule</td><td>1</td><td>0</td><td>11</td></tr></table></div><p>By four seconds ten faults have model warnings. The rule has flagged just one.</p>
+<h3>0:56 · 6.0 simulated seconds</h3><p>Scenario — drift · Simulation tick (0.1 s) — 60</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  03"><table><tr><th>Detector</th><th>Flagged faults</th><th>Early or false</th><th>Unflagged faults</th></tr><tr><td>TabPFN</td><td>20</td><td>1</td><td>2</td></tr><tr><td>rule</td><td>8</td><td>0</td><td>14</td></tr></table></div><p>At six seconds the model has flagged twenty faults. One early or false signal also appears.</p>
+<h3>1:10 · 9.0 simulated seconds</h3><p>Scenario — drift · Simulation tick (0.1 s) — 90</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  04"><table><tr><th>Detector</th><th>Flagged faults</th><th>Early or false</th><th>Unflagged faults</th></tr><tr><td>TabPFN</td><td>22</td><td>1</td><td>0</td></tr><tr><td>rule</td><td>21</td><td>0</td><td>1</td></tr></table></div><p>At nine seconds the threshold has nearly caught up. Much of the model advantage lies in timing.</p>
+<h3>1:24 · 12.8 simulated seconds</h3><p>Scenario — drift · Simulation tick (0.1 s) — 128</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  05"><table><tr><th>Detector</th><th>Flagged faults</th><th>Early or false</th><th>Unflagged faults</th></tr><tr><td>TabPFN</td><td>22</td><td>1</td><td>0</td></tr><tr><td>rule</td><td>22</td><td>0</td><td>0</td></tr></table></div><p>At the end both methods have found all drift faults. The final counts hide the earlier delays.</p>
+<h3>1:38 · 6.0 simulated seconds</h3><p>Scenario — mixed · Simulation tick (0.1 s) — 60</p><div class="scroll" tabindex="0" role="region" aria-label="Replay  /  06"><table><tr><th>Detector</th><th>Flagged faults</th><th>Early or false</th><th>Unflagged faults</th></tr><tr><td>TabPFN</td><td>31</td><td>2</td><td>0</td></tr><tr><td>rule</td><td>30</td><td>1</td><td>1</td></tr></table></div><p>Jump back to six seconds on mixed faults. The earlier gap is much smaller and extra warnings matter.</p>
+<h3>1:52 · When did the first warning arrive?</h3><div class="scroll" tabindex="0" role="region" aria-label="Follow-up"><table><tr><th>Faults</th><th>Detector</th><th>Joints</th><th>By onset</th><th>+1 s</th><th>+2 s</th><th>+4 s</th></tr><tr><td>drift</td><td>TabPFN</td><td>22</td><td>0</td><td>22</td><td>22</td><td>22</td></tr><tr><td>drift</td><td>rule</td><td>22</td><td>0</td><td>1</td><td>11</td><td>18</td></tr><tr><td>mixed</td><td>TabPFN</td><td>31</td><td>19</td><td>31</td><td>31</td><td>31</td></tr><tr><td>mixed</td><td>rule</td><td>31</td><td>15</td><td>30</td><td>30</td><td>31</td></tr></table></div><p>Within one simulated second of drift onset, TabPFN had flagged all 22 affected joints. The rule had flagged one. These are first warnings, before the controller confirmation step.</p>
+<h3>2:06 · Reading the comparison</h3><div class="scroll" tabindex="0" role="region" aria-label="Evidence"><table><tr><th>Faults</th><th>Detector</th><th>Joints</th><th>By onset</th><th>+1 s</th><th>+2 s</th><th>+4 s</th></tr><tr><td>drift</td><td>TabPFN</td><td>22</td><td>0</td><td>22</td><td>22</td><td>22</td></tr><tr><td>drift</td><td>rule</td><td>22</td><td>0</td><td>1</td><td>11</td><td>18</td></tr><tr><td>mixed</td><td>TabPFN</td><td>31</td><td>19</td><td>31</td><td>31</td><td>31</td></tr><tr><td>mixed</td><td>rule</td><td>31</td><td>15</td><td>30</td><td>30</td><td>31</td></tr></table></div><p>Each column counts faulty joints flagged by that deadline, including early flags. This uses first warnings. The recorded failover controller waits for two consecutive signals. Early flags alone are not proof of better placement.</p>
+<h3>2:20 · What the replay measures</h3><p>Cumulative first warnings by joint. An early warning counts as a flagged fault once that fault starts. The failover controller requires two consecutive warnings.</p><p>In the separate controller test, mean placement error fell 37% on drift. The simpler threshold did better on mixed faults.</p>
+<h3>2:34 · When should a robot distrust its encoder?</h3><p>Open the replay below the player. Change one setting, compare the result, then reset. The code link includes reproduction instructions.</p><p>Within one simulated second of drift onset, TabPFN had flagged all 22 affected joints. The rule had flagged one. These are first warnings, before the controller confirmation step.</p>
+</details>
     <aside id="lab" data-project="tabby">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
