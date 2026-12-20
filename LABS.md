@@ -47,3 +47,9 @@ The scorer fits on all 200 labelled examples for the ten open cases. Separately,
 | Fruit lots | 0.9826 | 0.0505 | 0.1925 |
 
 These numbers describe simple synthetic examples with strong signals. They do not establish field performance, calibration on future data or the value of an intervention. The CPU examples use TabPFN v1. The original Telco agent demonstrates TabPFN-4 separately.
+
+## Follow-up checks for Doors 3 and 10
+
+The Arena replay adds a second experiment under the original trial leaderboard. It uses the [local threshold results](https://github.com/himanshu748/autofit-arena/blob/d3ab0a1f7b06bcc8ed4f3a641b31daff49c8f769/results/threshold_transfer.json). Each threshold's loss equals false positives plus the selected miss cost times false negatives. The metric selector affects the original trials, while the cost slider affects only the local check.
+
+The agent selector contains the recorded questions, routes, SQL or targets and answers from [the three current evaluations](https://github.com/himanshu748/predictive-data-agent/tree/9ccd79aacad1084a47eacba71559d475096451dd/results). The inputs are after_dev.json, after_regression.json and transfer_regression.json. No CSV leaves the browser when selecting a question. The repository includes instructions to run on a different table.

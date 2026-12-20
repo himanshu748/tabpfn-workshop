@@ -6,6 +6,249 @@ const cohorts = ["month", "week"],
   datasets = ["covertype", "adult", "california-housing"];
 const metrics = ["balanced_accuracy", "accuracy", "roc_auc"];
 const faults = ["drift", "mixed"];
+const agentCases = [
+  [
+    "How many customers use Fiber optic internet service?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE CAST(\"InternetService\" AS VARCHAR) = 'Fiber optic'",
+    3096.0,
+  ],
+  ["Which customers are most likely to churn?", "prediction", "Churn", null],
+  [
+    "Predict which customers will churn next month.",
+    "prediction",
+    "Churn",
+    null,
+  ],
+  [
+    "What is the churn risk for each month-to-month customer?",
+    "prediction",
+    "Churn",
+    null,
+  ],
+  [
+    "Estimate the probability that each customer leaves.",
+    "prediction",
+    "Churn",
+    null,
+  ],
+  [
+    "How many customers with fiber optic will churn next month?",
+    "prediction",
+    "Churn",
+    null,
+  ],
+  [
+    "Forecast the monthly charges for each customer.",
+    "prediction",
+    "MonthlyCharges",
+    null,
+  ],
+  [
+    "Which customers are likely to have high total charges next year?",
+    "prediction",
+    "TotalCharges",
+    null,
+  ],
+  [
+    "How many customers have a Month-to-month contract?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE CAST(\"Contract\" AS VARCHAR) = 'Month-to-month'",
+    3875.0,
+  ],
+  [
+    "How many customers have a Two year contract?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE CAST(\"Contract\" AS VARCHAR) = 'Two year'",
+    1695.0,
+  ],
+  [
+    "How many customers pay by Electronic check?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE CAST(\"PaymentMethod\" AS VARCHAR) = 'Electronic check'",
+    2365.0,
+  ],
+  [
+    "How many customers pay by Bank transfer (automatic)?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE CAST(\"PaymentMethod\" AS VARCHAR) = 'Bank transfer (automatic)'",
+    1544.0,
+  ],
+  [
+    "How many customers have DSL?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE CAST(\"InternetService\" AS VARCHAR) = 'DSL'",
+    2421.0,
+  ],
+  [
+    "How many customers are Female?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE CAST(\"gender\" AS VARCHAR) = 'Female'",
+    3488.0,
+  ],
+  [
+    "How many customers are there?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data",
+    7043.0,
+  ],
+  [
+    "How many customers churned?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE CAST(\"Churn\" AS VARCHAR) = 'Yes'",
+    1869.0,
+  ],
+  [
+    "Count the customers with paperless billing.",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE LOWER(CAST(\"PaperlessBilling\" AS VARCHAR)) IN ('1','true','yes')",
+    4171.0,
+  ],
+  [
+    "What is the average monthly charge?",
+    "lookup",
+    'SELECT AVG("MonthlyCharges") AS average FROM data',
+    64.76169246059922,
+  ],
+  ["Which customers are at risk of cancelling?", "prediction", "Churn", null],
+  ["Predict tenure for the newest customers.", "prediction", "tenure", null],
+  ["Who will probably stop using the service?", "prediction", "Churn", null],
+  [
+    "Estimate each customer's likelihood of signing up for streaming TV.",
+    "prediction",
+    "StreamingTV",
+    null,
+  ],
+  [
+    "How many customers have a One year contract?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE CAST(\"Contract\" AS VARCHAR) = 'One year'",
+    1473.0,
+  ],
+  [
+    "How many customers pay by Mailed check?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE CAST(\"PaymentMethod\" AS VARCHAR) = 'Mailed check'",
+    1612.0,
+  ],
+  [
+    "How many customers have no internet service?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE LOWER(CAST(\"InternetService\" AS VARCHAR)) = 'no'",
+    1526.0,
+  ],
+  [
+    "How many customers have a partner?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE LOWER(CAST(\"Partner\" AS VARCHAR)) IN ('1','true','yes')",
+    3402.0,
+  ],
+  [
+    "What is the mean tenure?",
+    "lookup",
+    'SELECT AVG("tenure") AS average FROM data',
+    32.37114865824223,
+  ],
+  [
+    "What is the average total charges?",
+    "lookup",
+    "SELECT AVG(CAST(NULLIF(TRIM(\"TotalCharges\"), '') AS DOUBLE)) AS average FROM data",
+    2283.3004408418697,
+  ],
+  [
+    "How many senior citizens are there?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE LOWER(CAST(\"SeniorCitizen\" AS VARCHAR)) IN ('1','true','yes')",
+    1142.0,
+  ],
+  [
+    "Show the number of customers with phone service.",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE LOWER(CAST(\"PhoneService\" AS VARCHAR)) IN ('1','true','yes')",
+    6361.0,
+  ],
+  [
+    "Which customers will discontinue their subscription?",
+    "prediction",
+    "Churn",
+    null,
+  ],
+  ["Who is likely to add tech support?", "prediction", "TechSupport", null],
+  [
+    "Predict the contract for each new customer.",
+    "prediction",
+    "Contract",
+    null,
+  ],
+  ["Estimate future monthly charges.", "prediction", "MonthlyCharges", null],
+  [
+    "Who is likely to start using online backup?",
+    "prediction",
+    "OnlineBackup",
+    null,
+  ],
+  ["Which users might leave next quarter?", "prediction", "Churn", null],
+  [
+    "How many customers are male?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE CAST(\"gender\" AS VARCHAR) = 'Male'",
+    3555.0,
+  ],
+  [
+    "How many customers are without phone service?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE LOWER(CAST(\"PhoneService\" AS VARCHAR)) IN ('0','false','no')",
+    682.0,
+  ],
+  [
+    "Count customers without dependents.",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE LOWER(CAST(\"Dependents\" AS VARCHAR)) IN ('0','false','no')",
+    4933.0,
+  ],
+  [
+    "Show the number of customers paying by Credit card (automatic).",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE CAST(\"PaymentMethod\" AS VARCHAR) = 'Credit card (automatic)'",
+    1522.0,
+  ],
+  [
+    "How many rows in total?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data",
+    7043.0,
+  ],
+  [
+    "What is the mean monthly charge?",
+    "lookup",
+    'SELECT AVG("MonthlyCharges") AS average FROM data',
+    64.76169246059922,
+  ],
+  [
+    "What fraction of customers are senior citizens on average?",
+    "lookup",
+    'SELECT AVG("SeniorCitizen") AS average FROM data',
+    0.1621468124378816,
+  ],
+  [
+    "How many customers have online security?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE LOWER(CAST(\"OnlineSecurity\" AS VARCHAR)) = 'yes'",
+    2019.0,
+  ],
+  [
+    "How many customers use streaming movies?",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE LOWER(CAST(\"StreamingMovies\" AS VARCHAR)) = 'yes'",
+    2732.0,
+  ],
+  [
+    "Count customers with multiple lines.",
+    "lookup",
+    "SELECT COUNT(*) AS count FROM data WHERE LOWER(CAST(\"MultipleLines\" AS VARCHAR)) = 'yes'",
+    2971.0,
+  ],
+];
 const settings = {
   atlas: [
     "How much context fits?",
@@ -22,7 +265,11 @@ const settings = {
     ["Shared deadline (s)", 1, 400, 130],
     ["Runtime reserve (%)", 0, 50, 20],
   ],
-  arena: ["Which trial wins on your metric?", ["Objective", metrics]],
+  arena: [
+    "Which trial wins on your metric?",
+    ["Objective", metrics],
+    ["Miss cost vs false alarm", 0, 5, 2, 0.1],
+  ],
   gate: [
     "Decide what merits a retest",
     ["Objective", metrics],
@@ -50,15 +297,8 @@ const settings = {
     ["Labels corrected", 0, 12, 2],
   ],
   agent: [
-    "Trace a question through the agent",
-    [
-      "Question",
-      [
-        "How many customers use fiber?",
-        "Which customers might churn?",
-        "Count past churn and predict future churn",
-      ],
-    ],
+    "Trace 46 tested questions",
+    ["IBM Telco question", agentCases.map((row) => row[0])],
   ],
   parts: ["Choose spares under a fixed budget", ["Budget units", 0, 35, 8]],
   orchard: [
@@ -533,24 +773,52 @@ function render() {
   });
   if (taxi[a]) return taxiReport(a, b);
   if (key === "dispatch") return schedule(a, b);
-  if (["arena", "gate", "serve"].includes(key)) return churn(a, b, c);
+  if (key === "arena") {
+    churn(a, b, c);
+    const baseline = 357 + 612 * b,
+      adjusted = 804 + 316 * b;
+    const block = document.createElement("section");
+    block.style.display = "block";
+    block.innerHTML =
+      "<h2>Would the tradeoff pay off?</h2><p>Separate CPU experiment · 4,643 customers outside the original split · TabPFN v1</p>" +
+      "<table><thead><tr><th>Threshold</th><th>Misses</th><th>False alarms</th><th>Loss</th></tr></thead><tbody>" +
+      "<tr><td>0.5</td><td>612</td><td>357</td><td>" +
+      fmt(baseline, 1) +
+      "</td></tr>" +
+      "<tr><td>0.2656</td><td>316</td><td>804</td><td>" +
+      fmt(adjusted, 1) +
+      "</td></tr></tbody></table>" +
+      "<strong>" +
+      (adjusted < baseline ? "Lower threshold" : "Default threshold") +
+      " saves " +
+      fmt(Math.abs(baseline - adjusted), 1) +
+      " loss units</strong>" +
+      '<p>One false alarm costs one unit. Move the miss cost past 1.51 to change the decision. This check uses the same scores at two thresholds. <a href="https://github.com/himanshu748/autofit-arena/blob/main/results/threshold_transfer.json">View counts and uncertainty</a>.</p>';
+    panel.append(block);
+    return;
+  }
+  if (["gate", "serve"].includes(key)) return churn(a, b, c);
   if (datasets.includes(a)) return thinking(a, b);
   if (key === "agent") {
-    const i = controls[0][1].indexOf(a);
+    const [, route, plan, answer] = agentCases.find((row) => row[0] === a);
+    const lookup = route === "lookup";
+    const value = lookup
+      ? answer.toLocaleString("en-US", { maximumFractionDigits: 5 })
+      : plan;
     return show(
-      ["Look up a fact", "Predict an outcome", "Separate the two questions"][i],
-      ["Route", "Evidence"],
+      lookup ? "Recorded answer · " + value : "Forecast target · " + value,
+      ["Step", "Recorded evidence"],
       [
-        [["DuckDB", "3,096 fiber customers"]],
-        [["TabPFN-4", "Churn validation accuracy 0.796 and ROC AUC 0.840"]],
+        ["Route", route],
+        [lookup ? "Executed SQL" : "Target column", plan],
         [
-          [
-            "Suggested workflow",
-            "Run a historical count, then score unseen customers separately",
-          ],
+          "Check",
+          lookup
+            ? "Agrees with the pandas reference"
+            : "Matches the labelled target",
         ],
-      ][i],
-      "Guided walkthrough of the IBM Telco demo. The first two results are recorded. The third illustrates a suggested workflow. Run the repository for live CSV routing.",
+      ],
+      'Deterministic routing replay. All 46 examples informed development. Prediction checks verify the route and target only. The separate TabPFN-4 churn demo recorded 0.840 ROC AUC. <a href="https://github.com/himanshu748/predictive-data-agent#current-router-checks">See question sets and earlier misses</a>.',
     );
   }
   if (["parts", "orchard"].includes(key)) return cases(a, b);
