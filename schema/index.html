@@ -1,11 +1,56 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Minimum view · TabPFN Workshop</title><link rel="stylesheet" href="../style.css"><main><header><a href="../">TABPFN WORKSHOP</a><span>HIMANSHU KUMAR / ADVENT 2026</span></header><h1>Minimum view</h1><small>DOOR 15 &nbsp; / &nbsp; Which relationships justify reading text?</small>
-<video controls playsinline muted preload="auto" aria-label="Minimum view demonstration" src="demo.mp4">Download the video below.</video>
-<nav><a href="https://github.com/himanshu748/tabpfn-workshop/tree/main/schema">View code and run instructions</a><a href="demo.mp4" download>Download MP4</a><a href="../">All 18 projects</a></nav>
-<p>With child tables and no text, structure reaches 0.7820 average precision. Permit child text and the best measured view reaches 0.7873. Adding parent text as well scored lower at 0.7843.</p><details><summary>Read the terminal output</summary><pre>$ python run.py 
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Minimum view · TabPFN Workshop</title
+  ><link rel="stylesheet" href="../style.css" />
+  <main>
+    <header>
+      <a href="../">TABPFN WORKSHOP</a><span>HIMANSHU KUMAR / ADVENT 2026</span>
+    </header>
+    <h1>Minimum view</h1>
+    <small
+      >DOOR 15 &nbsp; / &nbsp; Which relationships justify reading text?</small
+    >
+    &nbsp; <a href="#lab">Try the replay ↓</a>
+    <video
+      controls
+      playsinline
+      muted
+      preload="auto"
+      aria-label="Minimum view demonstration"
+      src="demo.mp4"
+    >
+      Download the video below.
+    </video>
+    <nav>
+      <a href="https://github.com/himanshu748/tabpfn-workshop/tree/main/schema"
+        >View code and run instructions</a
+      ><a href="demo.mp4" download>Download MP4</a
+      ><a href="../">All 18 projects</a>
+    </nav>
+    <aside id="lab" data-project="schema">
+      <noscript>Enable JavaScript to change the inputs.</noscript>
+    </aside>
+    <script defer src="../evidence.js"></script>
+    <script defer src="../lab.js"></script>
+    <p>
+      With child tables and no text, structure reaches 0.7820 average precision.
+      Permit child text and the best measured view reaches 0.7873. Adding parent
+      text as well scored lower at 0.7843.
+    </p>
+    <details>
+      <summary>Read the terminal output</summary>
+      <pre>
+$ python run.py 
 structure reference AP and ROC AUC (0.782, 0.8798)
 {&quot;id&quot;: 17, &quot;type&quot;: &quot;PushEvent&quot;, &quot;created_at&quot;: &quot;2024-01-02T04:55:00Z&quot;, &quot;repo_id&quot;: 7, &quot;actor_id&quot;: 92, &quot;commits&quot;: [{&quot;event_id&quot;: 17, &quot;ordinal&quot;: 0, &quot;created_at&quot;: &quot;2024-01-02T04:55:00Z&quot;}, {&quot;event_id&quot;: 17, &quot;ordinal&quot;: 1, &quot;created_at&quot;: &quot;2024-01-02T04:55:00Z&quot;}]}
 
 $ python run.py --allow children child_text
 nested reference AP and ROC AUC (0.7873, 0.8828)
 {&quot;id&quot;: 17, &quot;type&quot;: &quot;PushEvent&quot;, &quot;created_at&quot;: &quot;2024-01-02T04:55:00Z&quot;, &quot;repo_id&quot;: 7, &quot;actor_id&quot;: 92, &quot;commits&quot;: [{&quot;event_id&quot;: 17, &quot;ordinal&quot;: 0, &quot;created_at&quot;: &quot;2024-01-02T04:55:00Z&quot;, &quot;length&quot;: 15}, {&quot;event_id&quot;: 17, &quot;ordinal&quot;: 1, &quot;created_at&quot;: &quot;2024-01-02T04:55:00Z&quot;, &quot;length&quot;: 6}]}
-</pre></details></main></html>
+</pre>
+    </details>
+  </main>
+</html>

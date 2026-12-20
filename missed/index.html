@@ -1,7 +1,49 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The cost of a missed tip · TabPFN Workshop</title><link rel="stylesheet" href="../style.css"><main><header><a href="../">TABPFN WORKSHOP</a><span>HIMANSHU KUMAR / ADVENT 2026</span></header><h1>The cost of a missed tip</h1><small>DOOR 01 &nbsp; / &nbsp; Which mistakes disappear at full scale?</small>
-<video controls playsinline muted preload="auto" aria-label="The cost of a missed tip demonstration" src="demo.mp4">Download the video below.</video>
-<nav><a href="https://github.com/himanshu748/tabpfn-workshop/tree/main/missed">View code and run instructions</a><a href="demo.mp4" download>Download MP4</a><a href="../">All 18 projects</a></nav>
-<p>On 20,000 late-January rides the full model removes 28 misses and 33 false alarms versus 100k rows. Yet if a miss costs only a tenth of a false alarm, the cheapest model is 25k LightGBM.</p><details><summary>Read the terminal output</summary><pre>$ python run.py 
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>The cost of a missed tip · TabPFN Workshop</title
+  ><link rel="stylesheet" href="../style.css" />
+  <main>
+    <header>
+      <a href="../">TABPFN WORKSHOP</a><span>HIMANSHU KUMAR / ADVENT 2026</span>
+    </header>
+    <h1>The cost of a missed tip</h1>
+    <small
+      >DOOR 01 &nbsp; / &nbsp; Which mistakes disappear at full scale?</small
+    >
+    &nbsp; <a href="#lab">Try the replay ↓</a>
+    <video
+      controls
+      playsinline
+      muted
+      preload="auto"
+      aria-label="The cost of a missed tip demonstration"
+      src="demo.mp4"
+    >
+      Download the video below.
+    </video>
+    <nav>
+      <a href="https://github.com/himanshu748/tabpfn-workshop/tree/main/missed"
+        >View code and run instructions</a
+      ><a href="demo.mp4" download>Download MP4</a
+      ><a href="../">All 18 projects</a>
+    </nav>
+    <aside id="lab" data-project="missed">
+      <noscript>Enable JavaScript to change the inputs.</noscript>
+    </aside>
+    <script defer src="../evidence.js"></script>
+    <script defer src="../lab.js"></script>
+    <p>
+      On 20,000 late-January rides the full model removes 28 misses and 33 false
+      alarms versus 100k rows. Yet if a miss costs only a tenth of a false
+      alarm, the cheapest model is 25k LightGBM.
+    </p>
+    <details>
+      <summary>Read the terminal output</summary>
+      <pre>
+$ python run.py 
 week positives 8921 negatives 11079
 lightgbm     25000  missed 2766  false alarms 2977  cost 5743.0
 tabpfn4      25000  missed 2078  false alarms 3002  cost 5080.0
@@ -40,4 +82,7 @@ tabpfn4     500000  missed 1723  false alarms 3118  cost 3290.3
 lightgbm   1736579  missed 1832  false alarms 3059  cost 3242.2
 tabpfn4    1736579  missed 1707  false alarms 3102  cost 3272.7
 Minimum cost (3186.8, &#x27;lightgbm&#x27;, 25000)
-</pre></details></main></html>
+</pre>
+    </details>
+  </main>
+</html>

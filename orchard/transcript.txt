@@ -1,4 +1,3 @@
-Stock ['L200', 'L204', 'L205'] cost 8 expected hours covered 9.9
 How many lots spoiled in the historical data?
 Historical count | 52/200 positive rows (26.0%)
 Which new lots are likely to spoil?

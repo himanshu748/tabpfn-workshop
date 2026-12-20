@@ -2,7 +2,7 @@
 
 **Four prediction jobs. One deadline.** A 130-second window fits three 500k jobs and one 100k job. That buys 335 additional expected correct calls over the smallest contexts and finishes in 115 modeled seconds. Full contexts need 423 seconds.
 
-**[▶ Play demo in browser](https://himanshu748.github.io/tabpfn-workshop/dispatch/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/dispatch/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+**[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/dispatch/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/dispatch/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
 ![Results](result.png)
 

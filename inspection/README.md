@@ -2,7 +2,7 @@
 
 **Where should twelve inspection lanes be used?** With 12 lanes, TabPFN routes 74 drift-exposed placements to inspection versus 63 for the rule, at a cost of three unnecessary checks. With 30 lanes it catches 130 of 135.
 
-**[▶ Play demo in browser](https://himanshu748.github.io/tabpfn-workshop/inspection/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/inspection/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+**[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/inspection/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/inspection/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
 ![Results](result.png)
 

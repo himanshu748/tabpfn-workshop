@@ -2,9 +2,15 @@
 
 **Which spares earn their shelf space?** TabPFN scores ten open parts. The eight-unit budget buys L200, L204 and L205 for 9.9 expected hours of downtime covered. L209 has high risk but misses the cut.
 
-**[▶ Play demo in browser](https://himanshu748.github.io/tabpfn-workshop/parts/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/parts/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+**[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/parts/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/parts/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
 ![Results](result.png)
+
+## Out-of-fold check
+
+On 200 synthetic rows, five-fold validation gave 0.9883 ROC AUC and 0.0428 Brier score against a 0.1949 prevalence baseline. Lower Brier is better. The ten open cases have unknown outcomes. These results only describe the synthetic generator.
+
+[Per-row predictions](scores.json) · [Reproduce the evaluation](../LABS.md)
 
 ## How it works
 

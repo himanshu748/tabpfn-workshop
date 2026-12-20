@@ -2,7 +2,7 @@
 
 **Can two accuracy scores settle a model choice?** On Covertype, Thinking gets nine more answers right. That could mean nine fixes and no regressions or 259 fixes and 250 regressions. Adult gains three correct answers while balanced accuracy falls.
 
-**[▶ Play demo in browser](https://himanshu748.github.io/tabpfn-workshop/uncertainty/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/uncertainty/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+**[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/uncertainty/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/uncertainty/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
 ![Results](result.png)
 

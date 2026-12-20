@@ -4,3 +4,4 @@ Which new parts are likely to fail?
 Qwen forecast preference 0.730 | target failed
 TabPFN | 200 labelled rows, 10 open cases
 Highest risks L200 1.000, L209 1.000, L205 0.998
+Stock ['L200', 'L204', 'L205'] cost 8 expected hours covered 9.9

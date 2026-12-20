@@ -1,7 +1,48 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Context dispatch · TabPFN Workshop</title><link rel="stylesheet" href="../style.css"><main><header><a href="../">TABPFN WORKSHOP</a><span>HIMANSHU KUMAR / ADVENT 2026</span></header><h1>Context dispatch</h1><small>DOOR 01 &nbsp; / &nbsp; Four prediction jobs. One deadline.</small>
-<video controls playsinline muted preload="auto" aria-label="Context dispatch demonstration" src="demo.mp4">Download the video below.</video>
-<nav><a href="https://github.com/himanshu748/tabpfn-workshop/tree/main/dispatch">View code and run instructions</a><a href="demo.mp4" download>Download MP4</a><a href="../">All 18 projects</a></nav>
-<p>A 130-second window fits three 500k jobs and one 100k job. That buys 335 additional expected correct calls over the smallest contexts and finishes in 115 modeled seconds. Full contexts need 423 seconds.</p><details><summary>Read the terminal output</summary><pre>$ python run.py 
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Context dispatch · TabPFN Workshop</title
+  ><link rel="stylesheet" href="../style.css" />
+  <main>
+    <header>
+      <a href="../">TABPFN WORKSHOP</a><span>HIMANSHU KUMAR / ADVENT 2026</span>
+    </header>
+    <h1>Context dispatch</h1>
+    <small>DOOR 01 &nbsp; / &nbsp; Four prediction jobs. One deadline.</small>
+    &nbsp; <a href="#lab">Try the replay ↓</a>
+    <video
+      controls
+      playsinline
+      muted
+      preload="auto"
+      aria-label="Context dispatch demonstration"
+      src="demo.mp4"
+    >
+      Download the video below.
+    </video>
+    <nav>
+      <a
+        href="https://github.com/himanshu748/tabpfn-workshop/tree/main/dispatch"
+        >View code and run instructions</a
+      ><a href="demo.mp4" download>Download MP4</a
+      ><a href="../">All 18 projects</a>
+    </nav>
+    <aside id="lab" data-project="dispatch">
+      <noscript>Enable JavaScript to change the inputs.</noscript>
+    </aside>
+    <script defer src="../evidence.js"></script>
+    <script defer src="../lab.js"></script>
+    <p>
+      A 130-second window fits three 500k jobs and one 100k job. That buys 335
+      additional expected correct calls over the smallest contexts and finishes
+      in 115 modeled seconds. Full contexts need 423 seconds.
+    </p>
+    <details>
+      <summary>Read the terminal output</summary>
+      <pre>
+$ python run.py 
 Expected correct (proxy) 60477
 month 500000 finish by 33
 month 500000 finish by 66
@@ -18,4 +59,7 @@ month 100000 finish by 24
 week 100000 finish by 40
 smallest seconds 23 score 60142
 largest seconds 423 score 60599
-</pre></details></main></html>
+</pre>
+    </details>
+  </main>
+</html>

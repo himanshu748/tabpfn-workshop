@@ -2,7 +2,7 @@
 
 **Does the best ranking make the best alert queue?** At three units per miss, events-only TabPFN-Rel wins with loss 861 versus 887 for nested and 866 for the handcrafted baseline. At 310 alerts only the nested model fits.
 
-**[▶ Play demo in browser](https://himanshu748.github.io/tabpfn-workshop/triage/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/triage/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+**[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/triage/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/triage/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
 ![Results](result.png)
 

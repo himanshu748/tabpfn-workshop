@@ -1,7 +1,50 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Trial gate · TabPFN Workshop</title><link rel="stylesheet" href="../style.css"><main><header><a href="../">TABPFN WORKSHOP</a><span>HIMANSHU KUMAR / ADVENT 2026</span></header><h1>Trial gate</h1><small>DOOR 03 &nbsp; / &nbsp; Should the winning experiment reach retest?</small>
-<video controls playsinline muted preload="auto" aria-label="Trial gate demonstration" src="demo.mp4">Download the video below.</video>
-<nav><a href="https://github.com/himanshu748/tabpfn-workshop/tree/main/gate">View code and run instructions</a><a href="demo.mp4" download>Download MP4</a><a href="../">All 18 projects</a></nav>
-<p>Only probability balancing clears a 0.06 balanced-accuracy lift in eight seconds without losing over 0.001 AUC. Switch the objective to ROC AUC and the build fails.</p><details><summary>Read the terminal output</summary><pre>$ python run.py 
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Trial gate · TabPFN Workshop</title
+  ><link rel="stylesheet" href="../style.css" />
+  <main>
+    <header>
+      <a href="../">TABPFN WORKSHOP</a><span>HIMANSHU KUMAR / ADVENT 2026</span>
+    </header>
+    <h1>Trial gate</h1>
+    <small
+      >DOOR 03 &nbsp; / &nbsp; Should the winning experiment reach
+      retest?</small
+    >
+    &nbsp; <a href="#lab">Try the replay ↓</a>
+    <video
+      controls
+      playsinline
+      muted
+      preload="auto"
+      aria-label="Trial gate demonstration"
+      src="demo.mp4"
+    >
+      Download the video below.
+    </video>
+    <nav>
+      <a href="https://github.com/himanshu748/tabpfn-workshop/tree/main/gate"
+        >View code and run instructions</a
+      ><a href="demo.mp4" download>Download MP4</a
+      ><a href="../">All 18 projects</a>
+    </nav>
+    <aside id="lab" data-project="gate">
+      <noscript>Enable JavaScript to change the inputs.</noscript>
+    </aside>
+    <script defer src="../evidence.js"></script>
+    <script defer src="../lab.js"></script>
+    <p>
+      Only probability balancing clears a 0.06 balanced-accuracy lift in eight
+      seconds without losing over 0.001 AUC. Switch the objective to ROC AUC and
+      the build fails.
+    </p>
+    <details>
+      <summary>Read the terminal output</summary>
+      <pre>
+$ python run.py 
 balance_probs 0.06163 candidate
 numeric_interactions_balanced 0.05874 lift
 frequency_balanced 0.05761 lift
@@ -16,4 +59,7 @@ frequency_balanced -0.0009 lift
 drop_ids_balanced -0.00076 lift, runtime
 INVALID native_more_estimators_balanced
 BLOCK []
-</pre></details></main></html>
+</pre>
+    </details>
+  </main>
+</html>

@@ -1,7 +1,50 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Repair cart dispatch · TabPFN Workshop</title><link rel="stylesheet" href="../style.css"><main><header><a href="../">TABPFN WORKSHOP</a><span>HIMANSHU KUMAR / ADVENT 2026</span></header><h1>Repair cart dispatch</h1><small>DOOR 17 &nbsp; / &nbsp; Can early warnings survive a repair backlog?</small>
-<video controls playsinline muted preload="auto" aria-label="Repair cart dispatch demonstration" src="demo.mp4">Download the video below.</video>
-<nav><a href="https://github.com/himanshu748/tabpfn-workshop/tree/main/crew">View code and run instructions</a><a href="demo.mp4" download>Download MP4</a><a href="../">All 18 projects</a></nav>
-<p>Four repair carts finish 22 drift repairs by 12.8 seconds versus 17 for the rule. One TabPFN work order was false. With one cart in mixed faults the rule actually completes one more repair.</p><details><summary>Read the terminal output</summary><pre>$ python run.py 
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Repair cart dispatch · TabPFN Workshop</title
+  ><link rel="stylesheet" href="../style.css" />
+  <main>
+    <header>
+      <a href="../">TABPFN WORKSHOP</a><span>HIMANSHU KUMAR / ADVENT 2026</span>
+    </header>
+    <h1>Repair cart dispatch</h1>
+    <small
+      >DOOR 17 &nbsp; / &nbsp; Can early warnings survive a repair
+      backlog?</small
+    >
+    &nbsp; <a href="#lab">Try the replay ↓</a>
+    <video
+      controls
+      playsinline
+      muted
+      preload="auto"
+      aria-label="Repair cart dispatch demonstration"
+      src="demo.mp4"
+    >
+      Download the video below.
+    </video>
+    <nav>
+      <a href="https://github.com/himanshu748/tabpfn-workshop/tree/main/crew"
+        >View code and run instructions</a
+      ><a href="demo.mp4" download>Download MP4</a
+      ><a href="../">All 18 projects</a>
+    </nav>
+    <aside id="lab" data-project="crew">
+      <noscript>Enable JavaScript to change the inputs.</noscript>
+    </aside>
+    <script defer src="../evidence.js"></script>
+    <script defer src="../lab.js"></script>
+    <p>
+      Four repair carts finish 22 drift repairs by 12.8 seconds versus 17 for
+      the rule. One TabPFN work order was false. With one cart in mixed faults
+      the rule actually completes one more repair.
+    </p>
+    <details>
+      <summary>Read the terminal output</summary>
+      <pre>
+$ python run.py 
 drift TabPFN unserved seconds / repairs / travel / false work orders (86.8, 22, 130, 1)
 drift rule unserved seconds / repairs / travel / false work orders (134.1, 17, 168, 0)
 mixed TabPFN unserved seconds / repairs / travel / false work orders (199.4, 18, 306, 2)
@@ -12,4 +55,7 @@ drift TabPFN unserved seconds / repairs / travel / false work orders (161.6, 6, 
 drift rule unserved seconds / repairs / travel / false work orders (185.3, 2, 272, 0)
 mixed TabPFN unserved seconds / repairs / travel / false work orders (256.7, 3, 478, 2)
 mixed rule unserved seconds / repairs / travel / false work orders (256.8, 4, 429, 1)
-</pre></details></main></html>
+</pre>
+    </details>
+  </main>
+</html>

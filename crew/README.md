@@ -2,7 +2,7 @@
 
 **Can early warnings survive a repair backlog?** Four repair carts finish 22 drift repairs by 12.8 seconds versus 17 for the rule. One TabPFN work order was false. With one cart in mixed faults the rule actually completes one more repair.
 
-**[▶ Play demo in browser](https://himanshu748.github.io/tabpfn-workshop/crew/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/crew/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
+**[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/crew/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/crew/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
 ![Results](result.png)
 
