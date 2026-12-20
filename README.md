@@ -8,7 +8,7 @@
 
 All 18 demo pages include a silent 2-minute 48-second walkthrough with chapter controls, a transcript, and a separate short clip. The interactive controls let you explore the evidence at your own pace.
 
-Each door starts with a project hosted in its own repository. Each replay links to the corresponding source and reproduction instructions. The additional tools use recorded experiments except for the two local CSV agents, which run TabPFN on CPU.
+All 18 projects have dedicated public repositories. This gallery retains the original project folders for reproducibility. Each replay links to the corresponding source and reproduction instructions. The additional tools use recorded experiments except for the two local CSV agents, which run TabPFN on CPU.
 
 | Door | Original demo | Additional demos |
 |---|---|---|
