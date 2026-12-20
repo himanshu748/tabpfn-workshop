@@ -275,3 +275,29 @@ th:first-child {
 .study details {
   padding-bottom: 8px;
 }
+
+.study .calibration {
+  min-width: 0;
+  table-layout: fixed;
+}
+.calibration .track {
+  background: #314357;
+  height: 6px;
+  margin: 6px 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.calibration .track div {
+  height: 100%;
+  background: #6ae4c8;
+}
+.calibration td:last-child .track div {
+  background: #ffcc87;
+}
+@media (max-width: 480px) {
+  .calibration th,
+  .calibration td {
+    font-size: 12px;
+    padding: 8px 2px;
+  }
+}

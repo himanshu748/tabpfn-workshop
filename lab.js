@@ -264,6 +264,8 @@ const settings = {
     "Schedule three month jobs and one week job",
     ["Shared deadline (s)", 1, 400, 130],
     ["Runtime reserve (%)", 0, 50, 20],
+    ["Token cap (thousands)", 0, 7000, 2000, 10],
+    ["Cost basis", ["Estimates when available", "Account deltas"]],
   ],
   arena: [
     "Which trial wins on your metric?",
@@ -442,31 +444,36 @@ function taxiReport(group, x) {
       " positive trips.",
   );
 }
-function schedule(limit, reserve) {
-  let states = [{ end: 0, score: 0, plan: [] }];
+function schedule(limit, reserve, cap, meter) {
+  let states = [{ end: 0, score: 0, spent: 0, plan: [] }];
   for (const job of ["month", "month", "month", "week"]) {
     states = states.flatMap((s) =>
       taxi[job]
         .filter((r) => r.model === "tabpfn4")
         .map((r) => {
           const end = s.end + Math.ceil(r.seconds * (1 + reserve / 100));
+          const spent =
+            s.spent + (meter === "Account deltas" ? r.delta : r.tokens);
           return {
             end,
+            spent,
             score: s.score + Math.round(20000 * r.accuracy),
-            plan: [...s.plan, [job, num(r.rows), end]],
+            plan: [...s.plan, [job, num(r.rows), end, num(spent)]],
           };
         })
-        .filter((s) => s.end <= limit),
+        .filter((s) => s.end <= limit && s.spent <= cap * 1000),
     );
   }
-  const best = states.sort((a, b) => b.score - a.score || a.end - b.end)[0];
+  const best = states.sort(
+    (a, b) => b.score - a.score || a.end - b.end || a.spent - b.spent,
+  )[0];
   show(
     best
       ? num(best.score) + " projected correct / 80,000"
       : "No feasible schedule",
-    ["Job", "Rows", "Finish (s)"],
+    ["Job", "Rows", "Finish (s)", "Tokens so far"],
     best?.plan || [],
-    "Serial execution with rounded-up runtimes. Repeating the same benchmark simulates workload, so these jobs are not independent tests.",
+    "Four simulated serial jobs. The 25k month run has a 12,000-token estimate and a 259,200 account change. Try both cost bases at a 100k cap. Week runs only have account changes. These figures are planning proxies.",
   );
 }
 function churn(a, b, c) {
@@ -779,13 +786,16 @@ function alarms(scenario, x, y) {
   );
 }
 function render() {
-  const [a, b, c] = Array.from(lab.querySelectorAll("input,select"), (el) => {
-    if (el.tagName === "SELECT") return el.value;
-    el.previousElementSibling.value = el.value;
-    return Number(el.value);
-  });
+  const [a, b, c, d] = Array.from(
+    lab.querySelectorAll("input,select"),
+    (el) => {
+      if (el.tagName === "SELECT") return el.value;
+      el.previousElementSibling.value = el.value;
+      return Number(el.value);
+    },
+  );
   if (taxi[a]) return taxiReport(a, b);
-  if (key === "dispatch") return schedule(a, b);
+  if (key === "dispatch") return schedule(a, b, c, d);
   if (key === "arena") {
     churn(a, b, c);
     const baseline = 357 + 612 * b,

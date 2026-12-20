@@ -17,4 +17,15 @@ Each door starts with a project hosted in its own repository. Each replay links 
 | 15 | [NestedRel](https://himanshu748.github.io/tabpfn-workshop/nested/) | [Build queue](https://himanshu748.github.io/tabpfn-workshop/triage/) · [Minimum view](https://himanshu748.github.io/tabpfn-workshop/schema/) |
 | 17 | [Tabby Senses](https://himanshu748.github.io/tabpfn-workshop/tabby/) | [Parcel checkpoint](https://himanshu748.github.io/tabpfn-workshop/inspection/) · [Repair cart dispatch](https://himanshu748.github.io/tabpfn-workshop/crew/) |
 
-Run `python test_projects.py` with Python 3.12 for the offline checks. See each project folder for dependencies, limitations and data provenance. [Apache 2.0](LICENSE) covers project code. Upstream models and datasets retain their terms.
+## Verify the evidence
+
+Run these from the checkout root with Python 3.12. The first command uses only the standard library and local inputs. The second reads five public result files from exact GitHub revisions and checks eight project outputs against their recorded sources. Neither command performs hosted inference.
+
+```sh
+python verify.py
+python verify.py --fetch
+```
+
+To supply the five result files locally, run `python verify.py --source-dir /path/to/results`. The paths and revisions are listed in [verify.py](verify.py). These checks verify the downstream calculations. Retraining and hosted inference are separate steps in the individual project guides.
+
+See each project folder for dependencies, limitations and data provenance. [Apache 2.0](LICENSE) covers project code. Upstream models and datasets retain their terms.

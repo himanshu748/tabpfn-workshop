@@ -12,9 +12,30 @@ At 130 seconds, increasing the reserve from 20% to 50% costs 29 projected correc
 
 ![Results](result.png)
 
+## A second constraint changes the answer
+
+A deadline alone can produce an unaffordable plan. With 130 seconds and a 20% time reserve, the best measured plan changes as follows.
+
+| Token limit | Planned use | Finish (s) | Projected correct / 80,000 |
+|---:|---:|---:|---:|
+| 100,000 | 83,900 | 26 | 60,198 |
+| 500,000 | 179,500 | 40 | 60,390 |
+| 1,000,000 | 685,454 | 65 | 60,419 |
+| 2,000,000 | 1,697,362 | 115 | 60,477 |
+
+The 25k month run shows a 12,000 token estimate but an account change of 259,200. The logs cannot attribute that difference to a particular cause. By default the planner uses estimates where available and falls back to recorded deltas for the week. With `--meter delta`, the entire 100k plan becomes infeasible. Neither mode guarantees a bill.
+
+```sh
+python run.py --seconds 130 --tokens 100000 --json
+python run.py --seconds 130 --tokens 100000 --meter delta --json
+python test_budget.py
+```
+
+The second command returns exit code 1 and a JSON result with an empty schedule. This lets a pipeline defer an infeasible batch. The planner never contacts the prediction service. The exhaustive test checks 192 combinations of time limits, reserves, cost assumptions and token limits against all 192 candidate schedules per combination.
+
 ## How it works
 
-Feed --jobs a JSON array of [deadline_seconds, cohort] pairs. All jobs arrive together. The dynamic program considers each measured TabPFN context, rounds reserved seconds up, and keeps the best accuracy sum per elapsed second. Default reserve is 20%. The queue is hypothetical. Mixing reference machines and repeating a cohort gives planning proxies, not measured production throughput.
+Feed --jobs a JSON array of [deadline_seconds, cohort] pairs. All jobs arrive together. The dynamic program considers each measured TabPFN context, rounds reserved seconds up, and keeps the best accuracy sum per elapsed second and cumulative token count when capped. Default reserve is 20%. The queue is hypothetical. Mixing reference machines and repeating a cohort gives planning proxies, not measured production throughput.
 
 ## Run locally
 

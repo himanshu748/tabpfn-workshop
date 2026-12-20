@@ -5,7 +5,7 @@ from pathlib import Path
 def read(name):
     return json.loads(Path(name).read_text())
 
-data = dict(taxi=read('missed/trials.json'), trials=read('serve/session.json'),
+data = dict(taxi=read('dispatch/trials.json'), trials=read('serve/session.json'),
             bench=list(csv.DictReader(open('guard/bench.csv'))),
             drift=read('crew/drift.json'), mixed=read('crew/mixed.json'))
 for name in ['parts','orchard']:
