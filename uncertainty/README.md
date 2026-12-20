@@ -4,6 +4,12 @@
 
 **[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/uncertainty/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/uncertainty/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
+## [How few reversals would change the conclusion?](study.md)
+
+Five reversals would push the Covertype exact p-value above 0.05 even with nine net gains. Without paired predictions the result is unresolved.
+
+[Reproduce the comparison](../STUDIES.md)
+
 ![Results](result.png)
 
 ## How it works

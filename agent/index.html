@@ -11,7 +11,8 @@
     </header>
     <h1>Predictive Data Agent</h1>
     <small>DOOR 10 &nbsp; / &nbsp; Recorded walkthrough</small> &nbsp;
-    <a href="#lab">Try the replay ↓</a>
+    <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <a class="watch" href="https://youtu.be/SezpXFR9vGg"
       >▶ Watch Predictive Data Agent on YouTube ↗</a
     >
@@ -23,6 +24,75 @@
     <aside id="lab" data-project="agent">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>Did the route lead to the right answer?</h2>
+      <p>
+        The fallback router chose the right route on all 16 additional
+        questions, yet four lookups initially failed. All 16 now pass as
+        regression checks.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Question set</th>
+                <th>Cases</th>
+                <th>Routes</th>
+                <th>Targets</th>
+                <th>Lookup answers</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>after_dev</td>
+                <td>18</td>
+                <td>18</td>
+                <td>7/7</td>
+                <td>11/11</td>
+              </tr>
+              <tr>
+                <td>after_regression</td>
+                <td>12</td>
+                <td>12</td>
+                <td>4/4</td>
+                <td>8/8</td>
+              </tr>
+              <tr>
+                <td>transfer_eval</td>
+                <td>16</td>
+                <td>16</td>
+                <td>6/6</td>
+                <td>6/10</td>
+              </tr>
+              <tr>
+                <td>transfer_regression</td>
+                <td>16</td>
+                <td>16</td>
+                <td>6/6</td>
+                <td>10/10</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The transfer set is shown before and after repairs. These tests
+          measure the fallback router. All three sets informed development.
+          Forecast target checks do not evaluate prediction accuracy.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
   </main>

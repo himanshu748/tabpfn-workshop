@@ -4,6 +4,12 @@
 
 **[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/schema/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/schema/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
+## [What survives each projection?](study.md)
+
+The structure-only projection keeps both child links and no text lengths. Its recorded average precision trails the best view by 0.53 percentage points.
+
+[Reproduce the comparison](../STUDIES.md)
+
 ![Results](result.png)
 
 ## How it works

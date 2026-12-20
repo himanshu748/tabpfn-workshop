@@ -4,6 +4,12 @@
 
 **[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/serve/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/serve/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
+## [Which call plan survives a prevalence shift?](study.md)
+
+With 400 calls, the interaction trial fits at 26% churn. Allowing churn to vary from 21% to 31% leaves only the baseline within capacity.
+
+[Reproduce the comparison](../STUDIES.md)
+
 ![Results](result.png)
 
 ## How it works
@@ -17,6 +23,7 @@ From this directory with Python 3.12, run the following commands.
 
 ```bash
 python run.py
+python run.py --rate .26 --spread .05 --limit 400
 python run.py --limit 300
 ```
 

@@ -14,7 +14,8 @@
       >DOOR 08 &nbsp; / &nbsp; Can two accuracy scores settle a model
       choice?</small
     >
-    &nbsp; <a href="#lab">Try the replay ↓</a>
+    &nbsp; <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <video
       controls
       playsinline
@@ -35,6 +36,97 @@
     <aside id="lab" data-project="uncertainty">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>How few reversals would change the conclusion?</h2>
+      <p>
+        Five reversals would push the Covertype exact p-value above 0.05 even
+        with nine net gains. Without paired predictions the result is
+        unresolved.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Dataset</th>
+                <th>Cutoff</th>
+                <th>Net gain</th>
+                <th>Last passing losses</th>
+                <th>First failing losses</th>
+                <th>Exact p</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>covertype</td>
+                <td>0.05</td>
+                <td>9</td>
+                <td>4</td>
+                <td>5</td>
+                <td>0.06357</td>
+              </tr>
+              <tr>
+                <td>covertype</td>
+                <td>0.025</td>
+                <td>9</td>
+                <td>2</td>
+                <td>3</td>
+                <td>0.03516</td>
+              </tr>
+              <tr>
+                <td>covertype</td>
+                <td>0.01</td>
+                <td>9</td>
+                <td>0</td>
+                <td>1</td>
+                <td>0.01172</td>
+              </tr>
+              <tr>
+                <td>adult</td>
+                <td>0.05</td>
+                <td>3</td>
+                <td>None</td>
+                <td>0</td>
+                <td>0.25</td>
+              </tr>
+              <tr>
+                <td>adult</td>
+                <td>0.025</td>
+                <td>3</td>
+                <td>None</td>
+                <td>0</td>
+                <td>0.25</td>
+              </tr>
+              <tr>
+                <td>adult</td>
+                <td>0.01</td>
+                <td>3</td>
+                <td>None</td>
+                <td>0</td>
+                <td>0.25</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Losses are examples that off gets right and medium gets wrong. The
+          reported p is the two-sided exact sign test at the first failing
+          overlap. Paired predictions were not recorded, so these are
+          sensitivity limits.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
     <p>

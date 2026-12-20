@@ -14,7 +14,8 @@
       >DOOR 03 &nbsp; / &nbsp; Should the winning experiment reach
       retest?</small
     >
-    &nbsp; <a href="#lab">Try the replay ↓</a>
+    &nbsp; <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <video
       controls
       playsinline
@@ -34,6 +35,75 @@
     <aside id="lab" data-project="gate">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>How close was each trial to rejection?</h2>
+      <p>
+        The winner cleared the required lift by only 0.1631 percentage points.
+        Raising the gate from 6.0 to 6.2 points blocks every trial.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Trial</th>
+                <th>Gain margin (pp)</th>
+                <th>AUC margin (pp)</th>
+                <th>Time left (s)</th>
+                <th>Gate</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>balance_probs</td>
+                <td>0.1631</td>
+                <td>0.1</td>
+                <td>3.2</td>
+                <td>Retest</td>
+              </tr>
+              <tr>
+                <td>numeric_interactions_balanced</td>
+                <td>-0.1257</td>
+                <td>0.1357</td>
+                <td>3.13</td>
+                <td>Block</td>
+              </tr>
+              <tr>
+                <td>frequency_balanced</td>
+                <td>-0.2391</td>
+                <td>0.0102</td>
+                <td>3.11</td>
+                <td>Block</td>
+              </tr>
+              <tr>
+                <td>drop_ids_balanced</td>
+                <td>-0.7803</td>
+                <td>0.0244</td>
+                <td>-6.52</td>
+                <td>Block</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Negative values fail the check. A 6 percentage point gain, at most 0.1
+          point AUC loss and an 8 second cap must all hold. The rejected
+          12-estimator run has no scores. A passing result still requires a new
+          test set.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
     <p>

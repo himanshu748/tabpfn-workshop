@@ -4,6 +4,12 @@
 
 **[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/missed/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/missed/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
+## [When should you skip the model?](study.md)
+
+When a miss costs five false alarms, always predicting a positive tip beats every measured fixed threshold in both windows.
+
+[Reproduce the comparison](../STUDIES.md)
+
 ![Results](result.png)
 
 ## How it works

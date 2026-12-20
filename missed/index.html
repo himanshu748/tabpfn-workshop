@@ -13,7 +13,8 @@
     <small
       >DOOR 01 &nbsp; / &nbsp; Which mistakes disappear at full scale?</small
     >
-    &nbsp; <a href="#lab">Try the replay ↓</a>
+    &nbsp; <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <video
       controls
       playsinline
@@ -33,6 +34,117 @@
     <aside id="lab" data-project="missed">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>When should you skip the model?</h2>
+      <p>
+        When a miss costs five false alarms, always predicting a positive tip
+        beats every measured fixed threshold in both windows.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Window</th>
+                <th>Miss cost</th>
+                <th>Lowest loss</th>
+                <th>Loss</th>
+                <th>Full model regret</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>week</td>
+                <td>0.25</td>
+                <td>always negative</td>
+                <td>2230.25</td>
+                <td>1291.75</td>
+              </tr>
+              <tr>
+                <td>week</td>
+                <td>0.5</td>
+                <td>tabpfn4 399,656</td>
+                <td>4006.0</td>
+                <td>0.0</td>
+              </tr>
+              <tr>
+                <td>week</td>
+                <td>1</td>
+                <td>tabpfn4 399,656</td>
+                <td>4974</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>week</td>
+                <td>2</td>
+                <td>tabpfn4 399,656</td>
+                <td>6910</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>week</td>
+                <td>5</td>
+                <td>always positive</td>
+                <td>11079</td>
+                <td>1639</td>
+              </tr>
+              <tr>
+                <td>month</td>
+                <td>0.25</td>
+                <td>always negative</td>
+                <td>2178.0</td>
+                <td>1350.75</td>
+              </tr>
+              <tr>
+                <td>month</td>
+                <td>0.5</td>
+                <td>tabpfn4 1,736,579</td>
+                <td>3955.5</td>
+                <td>0.0</td>
+              </tr>
+              <tr>
+                <td>month</td>
+                <td>1</td>
+                <td>tabpfn4 1,736,579</td>
+                <td>4809</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>month</td>
+                <td>2</td>
+                <td>tabpfn4 1,736,579</td>
+                <td>6516</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>month</td>
+                <td>5</td>
+                <td>always positive</td>
+                <td>11288</td>
+                <td>349</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Each false alarm costs one unit. Regret measures how much more the
+          full TabPFN-4 run costs than the best listed option. Simple constant
+          actions can win at extreme prices. These are retrospective choices at
+          fixed thresholds.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
     <p>

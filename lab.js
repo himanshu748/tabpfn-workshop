@@ -280,6 +280,7 @@ const settings = {
     "Plan calls for 1,000 accounts",
     ["Churn prevalence (%)", 1, 80, 26],
     ["Calls available", 0, 1000, 400],
+    ["Churn uncertainty (± pp)", 0, 15, 0],
   ],
   compass: [
     "Compare thinking modes",
@@ -417,6 +418,7 @@ function taxiReport(group, x) {
   const n = Math.round(20000 * all[0].accuracy),
     p = 20000 - n;
   const rows = all
+    .filter((r) => r.model !== "constant")
     .map((r) => {
       const right = Math.round(20000 * r.accuracy),
         tp = Math.round(
@@ -426,6 +428,10 @@ function taxiReport(group, x) {
         fp = n - right + tp;
       return [r.model + " · " + num(r.rows), fn, fp, fn * x + fp];
     })
+    .concat([
+      ["Always negative", p, 0, p * x],
+      ["Always positive", 0, n, n],
+    ])
     .sort((a, b) => a[3] - b[3]);
   show(
     rows[0][0] + " minimizes loss",
@@ -469,14 +475,21 @@ function churn(a, b, c) {
     const rows = valid
       .map((r) => {
         const [, recall, fpr] = r.rates;
-        return [r.name, 10 * (a * recall + (100 - a) * fpr), 10 * a * recall];
+        const spread = Math.min(c, a, 100 - a);
+        const calls = (rate) => 10 * (rate * recall + (100 - rate) * fpr);
+        return [
+          r.name,
+          calls(a),
+          10 * a * recall,
+          Math.max(calls(a - spread), calls(a + spread)),
+        ];
       })
-      .sort((x, y) => y[2] - x[2] || x[1] - y[1] || y[0].localeCompare(x[0]));
+      .sort((x, y) => y[2] - x[2] || x[3] - y[3] || y[0].localeCompare(x[0]));
     show(
-      rows.find((r) => r[1] <= b)?.[0] || "Abstain · no trial fits",
-      ["Trial", "Calls", "Churners reached"],
-      rows.map(([n, x, y]) => [n, fmt(x, 1), fmt(y, 1)]),
-      "Expected counts assume stable recall and false-positive rates as prevalence changes. Reaching a customer does not establish retention.",
+      rows.find((r) => r[3] <= b)?.[0] || "Abstain · no trial fits",
+      ["Trial", "Calls", "Churners reached", "Peak calls"],
+      rows.map(([n, x, y, z]) => [n, fmt(x, 1), fmt(y, 1), fmt(z, 1)]),
+      "Only plans whose peak expected calls fit the limit qualify. The symmetric range is capped at the nearest prevalence boundary. Recall and false-positive rates are held constant.",
     );
   } else {
     const base = valid[0],

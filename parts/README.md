@@ -4,6 +4,12 @@
 
 **[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/parts/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/parts/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
+## [Did the spares cover actual failures?](study.md)
+
+The optimized policy beat risk-first buying on all five splits, averaging 23.2 extra simulated hours covered per 200 labelled parts.
+
+[Reproduce the comparison](../STUDIES.md)
+
 ![Results](result.png)
 
 ## Out-of-fold check

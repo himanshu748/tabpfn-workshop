@@ -14,7 +14,8 @@
       >DOOR 08 &nbsp; / &nbsp; Would a corrected test set reverse the
       win?</small
     >
-    &nbsp; <a href="#lab">Try the replay ↓</a>
+    &nbsp; <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <video
       controls
       playsinline
@@ -34,6 +35,89 @@
     <aside id="lab" data-project="guard">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>How much of the gain survives an audit?</h2>
+      <p>
+        The Covertype gain survives any four corrected labels. Adult survives
+        one. With the stated housing bounds, even one edit could erase the
+        guarantee.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Dataset</th>
+                <th>Mode</th>
+                <th>Initial gain</th>
+                <th>Safe edits</th>
+                <th>Floor at 2</th>
+                <th>Floor at 5</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>covertype</td>
+                <td>medium</td>
+                <td>9</td>
+                <td>4</td>
+                <td>5</td>
+                <td>-1</td>
+              </tr>
+              <tr>
+                <td>adult</td>
+                <td>medium</td>
+                <td>3</td>
+                <td>1</td>
+                <td>-1</td>
+                <td>-7</td>
+              </tr>
+              <tr>
+                <td>california-housing</td>
+                <td>mini</td>
+                <td>4.474</td>
+                <td>0</td>
+                <td>-95.927</td>
+                <td>-246.527</td>
+              </tr>
+              <tr>
+                <td>california-housing</td>
+                <td>micro</td>
+                <td>4.474</td>
+                <td>0</td>
+                <td>-95.927</td>
+                <td>-246.527</td>
+              </tr>
+              <tr>
+                <td>california-housing</td>
+                <td>medium</td>
+                <td>4.475</td>
+                <td>0</td>
+                <td>-95.926</td>
+                <td>-246.526</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Classification gains count correct answers. Housing gains are
+          reductions in summed squared error assuming labels and predictions in
+          [0, 5.01]. A nonpositive floor leaves the outcome uncertain. It does
+          not establish that Thinking loses.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
     <p>

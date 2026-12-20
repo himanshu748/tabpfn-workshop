@@ -4,6 +4,12 @@
 
 **[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/inspection/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/inspection/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
+## [Does a late warning still help?](study.md)
+
+With 0.8 seconds of delay, the model caught 14 extra at-risk parcels under drift but only one extra under mixed faults.
+
+[Reproduce the comparison](../STUDIES.md)
+
 ![Results](result.png)
 
 ## How it works

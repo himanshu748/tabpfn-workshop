@@ -4,6 +4,12 @@
 
 **[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/crew/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/crew/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
+## [Does the result depend on station order?](study.md)
+
+With four carts, the model reduced fault time in all 200 drift layouts and 128 of 200 mixed layouts. With two carts under mixed faults, the rule won on average.
+
+[Reproduce the comparison](../STUDIES.md)
+
 ![Results](result.png)
 
 ## How it works

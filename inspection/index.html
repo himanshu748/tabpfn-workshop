@@ -14,7 +14,8 @@
       >DOOR 17 &nbsp; / &nbsp; Where should twelve inspection lanes be
       used?</small
     >
-    &nbsp; <a href="#lab">Try the replay ↓</a>
+    &nbsp; <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <video
       controls
       playsinline
@@ -35,6 +36,112 @@
     <aside id="lab" data-project="inspection">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>Does a late warning still help?</h2>
+      <p>
+        With 0.8 seconds of delay, the model caught 14 extra at-risk parcels
+        under drift but only one extra under mixed faults.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Lag (ticks)</th>
+                <th>Model hits</th>
+                <th>Rule hits</th>
+                <th>Extra checks on safe parcels</th>
+                <th>Extra hits</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>drift</td>
+                <td>0</td>
+                <td>74</td>
+                <td>63</td>
+                <td>3</td>
+                <td>11</td>
+              </tr>
+              <tr>
+                <td>drift</td>
+                <td>8</td>
+                <td>69</td>
+                <td>55</td>
+                <td>3</td>
+                <td>14</td>
+              </tr>
+              <tr>
+                <td>drift</td>
+                <td>16</td>
+                <td>62</td>
+                <td>51</td>
+                <td>3</td>
+                <td>11</td>
+              </tr>
+              <tr>
+                <td>drift</td>
+                <td>32</td>
+                <td>51</td>
+                <td>39</td>
+                <td>2</td>
+                <td>12</td>
+              </tr>
+              <tr>
+                <td>mixed</td>
+                <td>0</td>
+                <td>82</td>
+                <td>78</td>
+                <td>0</td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <td>mixed</td>
+                <td>8</td>
+                <td>75</td>
+                <td>74</td>
+                <td>0</td>
+                <td>1</td>
+              </tr>
+              <tr>
+                <td>mixed</td>
+                <td>16</td>
+                <td>70</td>
+                <td>66</td>
+                <td>0</td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <td>mixed</td>
+                <td>32</td>
+                <td>58</td>
+                <td>54</td>
+                <td>0</td>
+                <td>4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Twelve lanes and eight rounds with the same fault timeline. A tick
+          lasts 0.1 simulated seconds. Only the availability of the signal is
+          delayed. This fixed replay cannot measure how inspections might change
+          later faults.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
     <p>

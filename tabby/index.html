@@ -14,7 +14,8 @@
       >DOOR 17 &nbsp; / &nbsp; Can a robot learn to distrust a failing
       encoder?</small
     >
-    &nbsp; <a href="#lab">Try the replay ↓</a>
+    &nbsp; <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <video
       controls
       playsinline
@@ -34,6 +35,86 @@
     <aside id="lab" data-project="tabby">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>When did the first warning arrive?</h2>
+      <p>
+        Within one simulated second of drift onset, TabPFN had flagged all 22
+        affected joints. The rule had flagged one. These are first warnings,
+        before the controller confirmation step.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Faults</th>
+                <th>Detector</th>
+                <th>Joints</th>
+                <th>By onset</th>
+                <th>+1 s</th>
+                <th>+2 s</th>
+                <th>+4 s</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>drift</td>
+                <td>TabPFN</td>
+                <td>22</td>
+                <td>0</td>
+                <td>22</td>
+                <td>22</td>
+                <td>22</td>
+              </tr>
+              <tr>
+                <td>drift</td>
+                <td>rule</td>
+                <td>22</td>
+                <td>0</td>
+                <td>1</td>
+                <td>11</td>
+                <td>18</td>
+              </tr>
+              <tr>
+                <td>mixed</td>
+                <td>TabPFN</td>
+                <td>31</td>
+                <td>19</td>
+                <td>31</td>
+                <td>31</td>
+                <td>31</td>
+              </tr>
+              <tr>
+                <td>mixed</td>
+                <td>rule</td>
+                <td>31</td>
+                <td>15</td>
+                <td>30</td>
+                <td>30</td>
+                <td>31</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Each column counts faulty joints flagged by that deadline, including
+          early flags. This uses first warnings. The recorded failover
+          controller waits for two consecutive signals. Early flags alone are
+          not proof of better placement.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
     <p>

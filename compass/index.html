@@ -11,7 +11,8 @@
     </header>
     <h1>Thinking Compass</h1>
     <small>DOOR 08 &nbsp; / &nbsp; Recorded walkthrough</small> &nbsp;
-    <a href="#lab">Try the replay ↓</a>
+    <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <a class="watch" href="https://youtu.be/NM31QRHdWLg"
       >▶ Watch Thinking Compass on YouTube ↗</a
     >
@@ -23,6 +24,81 @@
     <aside id="lab" data-project="compass">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>What does each additional correct prediction cost?</h2>
+      <p>
+        Adult used 203,965 extra tokens per net additional correct answer. Its
+        balanced accuracy fell, so the preferred mode depends on the metric.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Dataset</th>
+                <th>Mode</th>
+                <th>Extra sec</th>
+                <th>Extra tokens</th>
+                <th>Tokens per net gain</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>covertype</td>
+                <td>medium</td>
+                <td>1240.4</td>
+                <td>1,030,090</td>
+                <td>114,454</td>
+              </tr>
+              <tr>
+                <td>adult</td>
+                <td>medium</td>
+                <td>426.1</td>
+                <td>611,895</td>
+                <td>203,965</td>
+              </tr>
+              <tr>
+                <td>california-housing</td>
+                <td>mini</td>
+                <td>204.5</td>
+                <td>132,210</td>
+                <td>RMSE only</td>
+              </tr>
+              <tr>
+                <td>california-housing</td>
+                <td>micro</td>
+                <td>198.2</td>
+                <td>130,768</td>
+                <td>RMSE only</td>
+              </tr>
+              <tr>
+                <td>california-housing</td>
+                <td>medium</td>
+                <td>204.3</td>
+                <td>139,742</td>
+                <td>RMSE only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Compare each mode to off using the adjusted cost column. Adult gained
+          three correct classifications but lost balanced accuracy. Housing
+          predicts a continuous value, so it has no correct-count denominator.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
   </main>

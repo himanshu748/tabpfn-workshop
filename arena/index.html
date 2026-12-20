@@ -11,7 +11,8 @@
     </header>
     <h1>Autofit Arena</h1>
     <small>DOOR 03 &nbsp; / &nbsp; Recorded walkthrough</small> &nbsp;
-    <a href="#lab">Try the replay ↓</a>
+    <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <a class="watch" href="https://youtu.be/y3kgGl2RKsg"
       >▶ Watch Autofit Arena on YouTube ↗</a
     >
@@ -23,6 +24,82 @@
     <aside id="lab" data-project="arena">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>What changed behind the leaderboard?</h2>
+      <p>
+        Balancing caught 47 more churners and added 76 false calls on the
+        original validation set. Ranking quality stayed unchanged.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Trial</th>
+                <th>Caught</th>
+                <th>False calls</th>
+                <th>Extra caught</th>
+                <th>Extra false calls</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>baseline</td>
+                <td>85</td>
+                <td>37</td>
+                <td>0</td>
+                <td>0</td>
+              </tr>
+              <tr>
+                <td>balance_probs</td>
+                <td>132</td>
+                <td>113</td>
+                <td>47</td>
+                <td>76</td>
+              </tr>
+              <tr>
+                <td>numeric_interactions_balanced</td>
+                <td>130</td>
+                <td>110</td>
+                <td>45</td>
+                <td>73</td>
+              </tr>
+              <tr>
+                <td>frequency_balanced</td>
+                <td>130</td>
+                <td>111</td>
+                <td>45</td>
+                <td>74</td>
+              </tr>
+              <tr>
+                <td>drop_ids_balanced</td>
+                <td>129</td>
+                <td>113</td>
+                <td>44</td>
+                <td>76</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The same 600 validation cases drove model selection. Counts are
+          reconstructed from full-precision scores assuming churn is the
+          minority class. This historical session predates the training-only
+          frequency fix.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
   </main>

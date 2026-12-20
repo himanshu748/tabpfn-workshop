@@ -14,7 +14,8 @@
       >DOOR 17 &nbsp; / &nbsp; Can early warnings survive a repair
       backlog?</small
     >
-    &nbsp; <a href="#lab">Try the replay ↓</a>
+    &nbsp; <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <video
       controls
       playsinline
@@ -34,6 +35,113 @@
     <aside id="lab" data-project="crew">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>Does the result depend on station order?</h2>
+      <p>
+        With four carts, the model reduced fault time in all 200 drift layouts
+        and 128 of 200 mixed layouts. With two carts under mixed faults, the
+        rule won on average.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Scenario</th>
+                <th>Carts</th>
+                <th>Wins / 200</th>
+                <th>Mean saved (s)</th>
+                <th>5th pct</th>
+                <th>95th pct</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>drift</td>
+                <td>1</td>
+                <td>172</td>
+                <td>8.7</td>
+                <td>-2.9</td>
+                <td>20.1</td>
+              </tr>
+              <tr>
+                <td>drift</td>
+                <td>2</td>
+                <td>197</td>
+                <td>19.7</td>
+                <td>4.0</td>
+                <td>34.3</td>
+              </tr>
+              <tr>
+                <td>drift</td>
+                <td>4</td>
+                <td>200</td>
+                <td>36.7</td>
+                <td>18.5</td>
+                <td>54.2</td>
+              </tr>
+              <tr>
+                <td>drift</td>
+                <td>8</td>
+                <td>200</td>
+                <td>46.4</td>
+                <td>38.5</td>
+                <td>53.1</td>
+              </tr>
+              <tr>
+                <td>mixed</td>
+                <td>1</td>
+                <td>100</td>
+                <td>-0.2</td>
+                <td>-5.5</td>
+                <td>4.7</td>
+              </tr>
+              <tr>
+                <td>mixed</td>
+                <td>2</td>
+                <td>108</td>
+                <td>-0.4</td>
+                <td>-12.8</td>
+                <td>9.0</td>
+              </tr>
+              <tr>
+                <td>mixed</td>
+                <td>4</td>
+                <td>128</td>
+                <td>2.8</td>
+                <td>-15.9</td>
+                <td>20.4</td>
+              </tr>
+              <tr>
+                <td>mixed</td>
+                <td>8</td>
+                <td>167</td>
+                <td>8.9</td>
+                <td>-8.4</td>
+                <td>23.0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Each detector faced the same 200 shuffled layouts per setting.
+          Positive values are simulated joint-fault seconds saved by TabPFN.
+          Percentiles describe layout sensitivity on fixed recordings. They are
+          not confidence intervals for real factories.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
     <p>

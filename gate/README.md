@@ -4,6 +4,12 @@
 
 **[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/gate/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/gate/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
+## [How close was each trial to rejection?](study.md)
+
+The winner cleared the required lift by only 0.1631 percentage points. Raising the gate from 6.0 to 6.2 points blocks every trial.
+
+[Reproduce the comparison](../STUDIES.md)
+
 ![Results](result.png)
 
 ## How it works

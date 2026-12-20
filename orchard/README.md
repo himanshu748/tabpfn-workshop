@@ -4,6 +4,12 @@
 
 **[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/orchard/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/orchard/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
+## [How much spoilage does wider coverage miss?](study.md)
+
+Across 20 batches per split, zone-first inspection averaged 20.4 additional zone visits but found 7.6 fewer spoiled lots than risk-first inspection.
+
+[Reproduce the comparison](../STUDIES.md)
+
 ![Results](result.png)
 
 ## Out-of-fold check
@@ -27,8 +33,8 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
 python -m pip install -r requirements.txt
-python run.py example.csv "Stock ['L200', 'L204', 'L205'] cost 8 expected hours covered 9.9" --budget 4
-python run.py example.csv "Historical count | 52/200 positive rows (26.0%)" --budget 4
+python run.py example.csv "How many lots spoiled in the historical data?" --budget 4
+python run.py example.csv "Which new lots are likely to spoil?" --budget 4
 ```
 
 The supplied CSV contains 200 synthetic labelled examples and 10 future cases with blank targets. Use the same schema for another file, with numeric inputs and 0/1 outcomes. The target is fixed by the domain. The maximum file size is 1,000 rows. The agent supports historical positive counts and forecasts, not general spreadsheet questions. Explicit history counts bypass the model. Ambiguous mixed-time questions request clarification. Otherwise the local language model compares the A and B tokens, which can misroute unfamiliar phrasing. Only predictor columns reach TabPFN. Scores are uncalibrated and rounded, so 1.000 does not mean certainty. No live data or production accuracy is claimed.

@@ -13,7 +13,8 @@
     <small
       >DOOR 15 &nbsp; / &nbsp; Which relationships justify reading text?</small
     >
-    &nbsp; <a href="#lab">Try the replay ↓</a>
+    &nbsp; <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <video
       controls
       playsinline
@@ -33,6 +34,83 @@
     <aside id="lab" data-project="schema">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>What survives each projection?</h2>
+      <p>
+        The structure-only projection keeps both child links and no text
+        lengths. Its recorded average precision trails the best view by 0.53
+        percentage points.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>View</th>
+                <th>Parent fields</th>
+                <th>Child links</th>
+                <th>Text lengths</th>
+                <th>AP gap (pp)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>events</td>
+                <td>5</td>
+                <td>0</td>
+                <td>0</td>
+                <td>1.07</td>
+              </tr>
+              <tr>
+                <td>structure</td>
+                <td>5</td>
+                <td>2</td>
+                <td>0</td>
+                <td>0.53</td>
+              </tr>
+              <tr>
+                <td>nested</td>
+                <td>5</td>
+                <td>2</td>
+                <td>2</td>
+                <td>0.0</td>
+              </tr>
+              <tr>
+                <td>scalar</td>
+                <td>6</td>
+                <td>0</td>
+                <td>1</td>
+                <td>0.54</td>
+              </tr>
+              <tr>
+                <td>all</td>
+                <td>6</td>
+                <td>2</td>
+                <td>3</td>
+                <td>0.3</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The field and link counts come from the supplied example event. AP
+          gaps use the separate GH Archive experiment relative to the nested
+          model. The sample projection keeps no raw message or title. Lengths
+          may still reveal information.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
     <p>

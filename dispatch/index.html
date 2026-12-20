@@ -11,7 +11,8 @@
     </header>
     <h1>Context dispatch</h1>
     <small>DOOR 01 &nbsp; / &nbsp; Four prediction jobs. One deadline.</small>
-    &nbsp; <a href="#lab">Try the replay ↓</a>
+    &nbsp; <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <video
       controls
       playsinline
@@ -32,6 +33,95 @@
     <aside id="lab" data-project="dispatch">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>How much runtime uncertainty can the queue absorb?</h2>
+      <p>
+        At 130 seconds, increasing the reserve from 20% to 50% costs 29
+        projected correct answers. The scheduler matched exhaustive search in
+        all 24 scenarios.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Deadline (s)</th>
+                <th>No reserve</th>
+                <th>20% reserve</th>
+                <th>50% reserve</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>20</td>
+                <td>60,142</td>
+                <td>No fit</td>
+                <td>No fit</td>
+              </tr>
+              <tr>
+                <td>40</td>
+                <td>60,390</td>
+                <td>60,390</td>
+                <td>60,310</td>
+              </tr>
+              <tr>
+                <td>60</td>
+                <td>60,419</td>
+                <td>60,390</td>
+                <td>60,390</td>
+              </tr>
+              <tr>
+                <td>90</td>
+                <td>60,448</td>
+                <td>60,448</td>
+                <td>60,419</td>
+              </tr>
+              <tr>
+                <td>130</td>
+                <td>60,477</td>
+                <td>60,477</td>
+                <td>60,448</td>
+              </tr>
+              <tr>
+                <td>200</td>
+                <td>60,509</td>
+                <td>60,503</td>
+                <td>60,503</td>
+              </tr>
+              <tr>
+                <td>300</td>
+                <td>60,567</td>
+                <td>60,541</td>
+                <td>60,509</td>
+              </tr>
+              <tr>
+                <td>430</td>
+                <td>60,599</td>
+                <td>60,599</td>
+                <td>60,567</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Each cell is projected correct answers across four serial jobs. All
+          192 context combinations were checked for each of 24 scenarios.
+          Reserve inflates every runtime before rounding up. This simulates
+          repeated jobs using fixed measurements.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
     <p>

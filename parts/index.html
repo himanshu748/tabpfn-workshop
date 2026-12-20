@@ -11,7 +11,8 @@
     </header>
     <h1>Spare shelf</h1>
     <small>DOOR 10 &nbsp; / &nbsp; Which spares earn their shelf space?</small>
-    &nbsp; <a href="#lab">Try the replay ↓</a>
+    &nbsp; <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <video
       controls
       playsinline
@@ -31,6 +32,90 @@
     <aside id="lab" data-project="parts">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>Did the spares cover actual failures?</h2>
+      <p>
+        The optimized policy beat risk-first buying on all five splits,
+        averaging 23.2 extra simulated hours covered per 200 labelled parts.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Seed</th>
+                <th>Optimized</th>
+                <th>Risk first</th>
+                <th>Hours only</th>
+                <th>Hindsight</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>17</td>
+                <td>587</td>
+                <td>571</td>
+                <td>363</td>
+                <td>609</td>
+              </tr>
+              <tr>
+                <td>29</td>
+                <td>557</td>
+                <td>545</td>
+                <td>336</td>
+                <td>588</td>
+              </tr>
+              <tr>
+                <td>41</td>
+                <td>570</td>
+                <td>537</td>
+                <td>349</td>
+                <td>594</td>
+              </tr>
+              <tr>
+                <td>53</td>
+                <td>549</td>
+                <td>526</td>
+                <td>404</td>
+                <td>565</td>
+              </tr>
+              <tr>
+                <td>79</td>
+                <td>556</td>
+                <td>524</td>
+                <td>374</td>
+                <td>581</td>
+              </tr>
+              <tr>
+                <td>Mean</td>
+                <td>563.8</td>
+                <td>540.6</td>
+                <td>365.2</td>
+                <td>587.4</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Simulated downtime hours covered across twenty ten-part batches per
+          seed, eight budget units each. Risk first buys the highest affordable
+          risks. Hours only ignores probability. Hindsight sees the outcomes.
+          Every prediction comes from a held-out fold of local TabPFN v1. The
+          same 200 synthetic rows recur across seeds.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
     <p>

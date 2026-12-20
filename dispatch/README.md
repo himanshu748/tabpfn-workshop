@@ -4,6 +4,12 @@
 
 **[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/dispatch/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/dispatch/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
+## [How much runtime uncertainty can the queue absorb?](study.md)
+
+At 130 seconds, increasing the reserve from 20% to 50% costs 29 projected correct answers. The scheduler matched exhaustive search in all 24 scenarios.
+
+[Reproduce the comparison](../STUDIES.md)
+
 ![Results](result.png)
 
 ## How it works

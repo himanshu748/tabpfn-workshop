@@ -4,6 +4,12 @@
 
 **[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/guard/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/guard/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
+## [How much of the gain survives an audit?](study.md)
+
+The Covertype gain survives any four corrected labels. Adult survives one. With the stated housing bounds, even one edit could erase the guarantee.
+
+[Reproduce the comparison](../STUDIES.md)
+
 ![Results](result.png)
 
 ## How it works

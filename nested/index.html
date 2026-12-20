@@ -11,7 +11,8 @@
     </header>
     <h1>NestedRel</h1>
     <small>DOOR 15 &nbsp; / &nbsp; 27-second results walkthrough</small> &nbsp;
-    <a href="#lab">Try the replay ↓</a>
+    <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <video
       controls
       playsinline
@@ -31,6 +32,82 @@
     <aside id="lab" data-project="nested">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>Which relationships actually help?</h2>
+      <p>
+        Adding child structure improved average precision by 0.54 percentage
+        points. Adding child text raised the gain to 1.07 points. Adding parent
+        text then reduced it.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>View</th>
+                <th>AP</th>
+                <th>Δ AP (pp)</th>
+                <th>ROC AUC</th>
+                <th>Δ AUC (pp)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>events</td>
+                <td>0.7766</td>
+                <td>0.0</td>
+                <td>0.8766</td>
+                <td>0.0</td>
+              </tr>
+              <tr>
+                <td>structure</td>
+                <td>0.782</td>
+                <td>0.54</td>
+                <td>0.8798</td>
+                <td>0.32</td>
+              </tr>
+              <tr>
+                <td>nested</td>
+                <td>0.7873</td>
+                <td>1.07</td>
+                <td>0.8828</td>
+                <td>0.62</td>
+              </tr>
+              <tr>
+                <td>scalar</td>
+                <td>0.7819</td>
+                <td>0.53</td>
+                <td>0.881</td>
+                <td>0.44</td>
+              </tr>
+              <tr>
+                <td>all</td>
+                <td>0.7843</td>
+                <td>0.77</td>
+                <td>0.8816</td>
+                <td>0.5</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Differences use the events-only view as the reference. Adding parent
+          text to the nested view lowered both scores. This is one time anchor,
+          so the comparison does not establish stability over time.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
     <p>

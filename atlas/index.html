@@ -11,7 +11,8 @@
     </header>
     <h1>Scale Atlas</h1>
     <small>DOOR 01 &nbsp; / &nbsp; 27-second results walkthrough</small> &nbsp;
-    <a href="#lab">Try the replay ↓</a>
+    <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <video
       controls
       playsinline
@@ -31,6 +32,82 @@
     <aside id="lab" data-project="atlas">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>What did the last rows buy?</h2>
+      <p>
+        Going from 500,000 rows to the full month added 32 correct answers on
+        20,000 trips and took 73.76 extra seconds.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Window</th>
+                <th>Sample</th>
+                <th>Extra correct</th>
+                <th>Extra sec</th>
+                <th>Sec per net gain</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>week</td>
+                <td>25,000</td>
+                <td>106</td>
+                <td>42.7</td>
+                <td>0.4</td>
+              </tr>
+              <tr>
+                <td>week</td>
+                <td>100,000</td>
+                <td>26</td>
+                <td>36.35</td>
+                <td>1.4</td>
+              </tr>
+              <tr>
+                <td>month</td>
+                <td>25,000</td>
+                <td>117</td>
+                <td>96.9</td>
+                <td>0.83</td>
+              </tr>
+              <tr>
+                <td>month</td>
+                <td>100,000</td>
+                <td>61</td>
+                <td>94.81</td>
+                <td>1.55</td>
+              </tr>
+              <tr>
+                <td>month</td>
+                <td>500,000</td>
+                <td>32</td>
+                <td>73.76</td>
+                <td>2.31</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Each row compares a sample to the full window on the same 20,000 later
+          trips. The last column divides added wall time by net additional
+          correct answers. Timings are single runs on different hardware across
+          windows.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
     <p>

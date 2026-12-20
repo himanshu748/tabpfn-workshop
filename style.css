@@ -245,3 +245,33 @@ th:first-child {
     font-size: 19px;
   }
 }
+
+.study {
+  margin: 20px 0 32px;
+  padding: 16px 0 4px 18px;
+  border-left: 3px solid #ffcc87;
+  overflow-wrap: anywhere;
+}
+.study h2 {
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  margin: 8px 0;
+  color: #fff;
+}
+.study small {
+  font: 600 12px monospace;
+  color: #ffcc87;
+  letter-spacing: 0.1em;
+}
+.study summary {
+  margin: 12px 0;
+}
+.study table {
+  min-width: 510px;
+}
+.study th {
+  vertical-align: bottom;
+}
+.study details {
+  padding-bottom: 8px;
+}

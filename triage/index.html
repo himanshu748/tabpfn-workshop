@@ -14,7 +14,8 @@
       >DOOR 15 &nbsp; / &nbsp; Does the best ranking make the best alert
       queue?</small
     >
-    &nbsp; <a href="#lab">Try the replay ↓</a>
+    &nbsp; <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <video
       controls
       playsinline
@@ -34,6 +35,87 @@
     <aside id="lab" data-project="triage">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>When does the ranking winner lose the queue?</h2>
+      <p>
+        At 400 available alerts, the preferred queue moves from nested to events
+        to the hand-built baseline as the penalty for a miss increases.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Capacity</th>
+                <th>1× miss</th>
+                <th>2×</th>
+                <th>3×</th>
+                <th>5×</th>
+                <th>10×</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>300</td>
+                <td>No fit</td>
+                <td>No fit</td>
+                <td>No fit</td>
+                <td>No fit</td>
+                <td>No fit</td>
+              </tr>
+              <tr>
+                <td>302</td>
+                <td>nested</td>
+                <td>nested</td>
+                <td>nested</td>
+                <td>nested</td>
+                <td>nested</td>
+              </tr>
+              <tr>
+                <td>332</td>
+                <td>nested</td>
+                <td>events</td>
+                <td>events</td>
+                <td>events</td>
+                <td>events</td>
+              </tr>
+              <tr>
+                <td>357</td>
+                <td>nested</td>
+                <td>events</td>
+                <td>events</td>
+                <td>windowGBDT</td>
+                <td>windowGBDT</td>
+              </tr>
+              <tr>
+                <td>400</td>
+                <td>nested</td>
+                <td>events</td>
+                <td>events</td>
+                <td>windowGBDT</td>
+                <td>windowGBDT</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          One false alarm costs one unit. Use the column for the relative cost
+          of missing a push. A higher AP can coexist with lower recall at the
+          recorded threshold. These are fixed thresholds, with no retuning.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
     <p>

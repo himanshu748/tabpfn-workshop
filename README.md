@@ -1,5 +1,7 @@
 # TabPFN Workshop
 
+[Explore 18 decision studies](STUDIES.md) · [Run the comparisons](studies.py)
+
 **[Try all 18 interactive demos](https://himanshu748.github.io/tabpfn-workshop/)** · [Run the offline checks](test_projects.py)
 
 [Replay methods, inputs and validation results](LABS.md)

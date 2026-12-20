@@ -13,7 +13,8 @@
     <small
       >DOOR 03 &nbsp; / &nbsp; Which experiment fits the call centre?</small
     >
-    &nbsp; <a href="#lab">Try the replay ↓</a>
+    &nbsp; <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <video
       controls
       playsinline
@@ -33,6 +34,88 @@
     <aside id="lab" data-project="serve">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>Which call plan survives a prevalence shift?</h2>
+      <p>
+        With 400 calls, the interaction trial fits at 26% churn. Allowing churn
+        to vary from 21% to 31% leaves only the baseline within capacity.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Calls per 1,000</th>
+                <th>26% churn</th>
+                <th>21–31% churn</th>
+                <th>16–36% churn</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>250</td>
+                <td>baseline</td>
+                <td>baseline</td>
+                <td>baseline</td>
+              </tr>
+              <tr>
+                <td>300</td>
+                <td>baseline</td>
+                <td>baseline</td>
+                <td>baseline</td>
+              </tr>
+              <tr>
+                <td>350</td>
+                <td>baseline</td>
+                <td>baseline</td>
+                <td>baseline</td>
+              </tr>
+              <tr>
+                <td>400</td>
+                <td>numeric_interactions_balanced</td>
+                <td>baseline</td>
+                <td>baseline</td>
+              </tr>
+              <tr>
+                <td>450</td>
+                <td>balance_probs</td>
+                <td>balance_probs</td>
+                <td>baseline</td>
+              </tr>
+              <tr>
+                <td>500</td>
+                <td>balance_probs</td>
+                <td>balance_probs</td>
+                <td>balance_probs</td>
+              </tr>
+              <tr>
+                <td>550</td>
+                <td>balance_probs</td>
+                <td>balance_probs</td>
+                <td>balance_probs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Choose the highest recall among policies that fit at both endpoints.
+          Expected calls are linear in prevalence if conditional rates stay
+          fixed. Actual daily volume can still exceed its expectation. The
+          analysis uses the recorded Arena session.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
     <p>

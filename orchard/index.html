@@ -11,7 +11,8 @@
     </header>
     <h1>Orchard rounds</h1>
     <small>DOOR 10 &nbsp; / &nbsp; Where should four inspectors start?</small>
-    &nbsp; <a href="#lab">Try the replay ↓</a>
+    &nbsp; <a href="#lab">Try the replay ↓</a> &nbsp;
+    <a href="#study">See results ↓</a>
     <video
       controls
       playsinline
@@ -31,6 +32,90 @@
     <aside id="lab" data-project="orchard">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
+    <div id="study" class="study">
+      <small>FOLLOW-UP EXPERIMENT</small>
+      <h2>How much spoilage does wider coverage miss?</h2>
+      <p>
+        Across 20 batches per split, zone-first inspection averaged 20.4
+        additional zone visits but found 7.6 fewer spoiled lots than risk-first
+        inspection.
+      </p>
+      <details>
+        <summary>Inspect the comparison</summary>
+        <div
+          class="scroll"
+          tabindex="0"
+          role="region"
+          aria-label="Experiment results"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th>Seed</th>
+                <th>Zone hits</th>
+                <th>Risk hits</th>
+                <th>Zone visits</th>
+                <th>Risk visits</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>17</td>
+                <td>41</td>
+                <td>51</td>
+                <td>79</td>
+                <td>59</td>
+              </tr>
+              <tr>
+                <td>29</td>
+                <td>41</td>
+                <td>50</td>
+                <td>75</td>
+                <td>57</td>
+              </tr>
+              <tr>
+                <td>41</td>
+                <td>41</td>
+                <td>47</td>
+                <td>76</td>
+                <td>56</td>
+              </tr>
+              <tr>
+                <td>53</td>
+                <td>43</td>
+                <td>49</td>
+                <td>78</td>
+                <td>58</td>
+              </tr>
+              <tr>
+                <td>79</td>
+                <td>41</td>
+                <td>48</td>
+                <td>77</td>
+                <td>53</td>
+              </tr>
+              <tr>
+                <td>Mean</td>
+                <td>41.4</td>
+                <td>49</td>
+                <td>77</td>
+                <td>56.6</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Each policy gets four inspections per batch. Hits count spoiled lots
+          found. Visits sum distinct zones per batch across twenty batches.
+          Local TabPFN v1 scored each batch out of fold. All five seeds reuse
+          the same 200 synthetic rows.
+        </p>
+        <a
+          href="https://github.com/himanshu748/tabpfn-workshop/blob/main/STUDIES.md"
+          >Methods and reproduction ↗</a
+        >
+      </details>
+    </div>
     <script defer src="../evidence.js"></script>
     <script defer src="../lab.js"></script>
     <p>

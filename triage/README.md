@@ -4,6 +4,12 @@
 
 **[▶ Watch and try the interactive replay](https://himanshu748.github.io/tabpfn-workshop/triage/)** · [Download MP4](https://raw.githubusercontent.com/himanshu748/tabpfn-workshop/main/triage/demo.mp4) · [Actual terminal output](transcript.txt) · [Code](run.py)
 
+## [When does the ranking winner lose the queue?](study.md)
+
+At 400 available alerts, the preferred queue moves from nested to events to the hand-built baseline as the penalty for a miss increases.
+
+[Reproduce the comparison](../STUDIES.md)
+
 ![Results](result.png)
 
 ## How it works
