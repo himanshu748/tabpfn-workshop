@@ -10,17 +10,22 @@
       <a href="../">TABPFN WORKSHOP</a><span>HIMANSHU KUMAR / ADVENT 2026</span>
     </header>
     <h1>Autofit Arena</h1>
-    <small>DOOR 03 &nbsp; / &nbsp; Recorded walkthrough</small> &nbsp;
+    <small>DOOR 03 &nbsp; / &nbsp; Silent walkthrough · 35 seconds</small> &nbsp;
     <a href="#lab">Try the replay ↓</a> &nbsp;
     <a href="#study">See results ↓</a>
-    <a class="watch" href="https://youtu.be/y3kgGl2RKsg"
-      >▶ Watch Autofit Arena on YouTube ↗</a
-    >
+    <video controls playsinline muted preload="auto" aria-label="Autofit Arena silent walkthrough" src="demo.mp4">Use the MP4 link below.</video>
     <nav>
+      <a href="demo.mp4" download>Download MP4</a>
       <a href="https://github.com/himanshu748/autofit-arena"
         >View code and run instructions</a
       ><a href="../">All 18 projects</a>
     </nav>
+    <details><summary>Read the walkthrough</summary><p><strong>Can an open planner improve churn detection?</strong><br>IBM Telco<br>1,800 training rows · 600 validation rows<br>GPT-OSS-120B proposes one change at a time. TabPFN-4 scores each trial.</p>
+<p><strong>What should the planner try?</strong><br>Experiment loop<br>01 Check the schema · 02 Fit a baseline · 03 Test one change<br>The Python port accepts structured proposals. A rejected 12-estimator trial stays in the log.</p>
+<p><strong>Balance the class probabilities</strong><br>Balanced accuracy<br>72.53% Native baseline · 78.70% Balancing on<br>On the same 600 rows, balancing improves the average recall across the two classes.</p>
+<p><strong>What does that buy the call centre?</strong><br>Validation tradeoff<br>+47 churners caught · +76 extra false calls<br>The ROC AUC stayed at 0.8651. The decision changed even though the ranking did not.</p>
+<p><strong>Would you promote this trial?</strong><br>Registry decision<br>Retest Balanced accuracy · Hold Plain accuracy<br>Five successful trials used 122,060 tokens. The winner still needs a fresh holdout.</p>
+</details>
     <aside id="lab" data-project="arena">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>

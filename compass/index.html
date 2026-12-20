@@ -10,17 +10,22 @@
       <a href="../">TABPFN WORKSHOP</a><span>HIMANSHU KUMAR / ADVENT 2026</span>
     </header>
     <h1>Thinking Compass</h1>
-    <small>DOOR 08 &nbsp; / &nbsp; Recorded walkthrough</small> &nbsp;
+    <small>DOOR 08 &nbsp; / &nbsp; Silent walkthrough · 35 seconds</small> &nbsp;
     <a href="#lab">Try the replay ↓</a> &nbsp;
     <a href="#study">See results ↓</a>
-    <a class="watch" href="https://youtu.be/NM31QRHdWLg"
-      >▶ Watch Thinking Compass on YouTube ↗</a
-    >
+    <video controls playsinline muted preload="auto" aria-label="Thinking Compass silent walkthrough" src="demo.mp4">Use the MP4 link below.</video>
     <nav>
+      <a href="demo.mp4" download>Download MP4</a>
       <a href="https://github.com/himanshu748/tabpfn-thinking-compass"
         >View code and run instructions</a
       ><a href="../">All 18 projects</a>
     </nav>
+    <details><summary>Read the walkthrough</summary><p><strong>When should TabPFN-4 think longer?</strong><br>Benchmark<br>3 public datasets · 1 fixed seed<br>Compare Thinking off and medium on identical splits. Check time, tokens and quality together.</p>
+<p><strong>Nine extra correct answers out of 8,000</strong><br>Covertype · classification<br>96.7625% Off  ·  11.8 seconds · 96.875% Medium  ·  1,252 seconds<br>Balanced accuracy also rose by 0.62 percentage points. The extra compute cost 1,030,090 tokens.</p>
+<p><strong>Adult flips the decision</strong><br>5,000 test rows<br>+3 net correct answers · −0.19 pp balanced accuracy<br>Medium needed 426 extra seconds. If both classes matter equally, keep Thinking off here.</p>
+<p><strong>A small reduction in housing error</strong><br>California housing · RMSE ↓<br>0.36211 Off  ·  5.2 seconds · 0.36087 Medium  ·  209.5 seconds<br>The lower error costs about 204 extra seconds. This split alone cannot establish a reliable gain.</p>
+<p><strong>Start with the deadline</strong><br>Decision rule<br>Off Tight time budget · Test both Quality matters most<br>Measure on your own holdout. Keep Thinking only if the improvement justifies the extra cost.</p>
+</details>
     <aside id="lab" data-project="compass">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>

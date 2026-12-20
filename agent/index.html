@@ -10,17 +10,22 @@
       <a href="../">TABPFN WORKSHOP</a><span>HIMANSHU KUMAR / ADVENT 2026</span>
     </header>
     <h1>Predictive Data Agent</h1>
-    <small>DOOR 10 &nbsp; / &nbsp; Recorded walkthrough</small> &nbsp;
+    <small>DOOR 10 &nbsp; / &nbsp; Silent walkthrough · 35 seconds</small> &nbsp;
     <a href="#lab">Try the replay ↓</a> &nbsp;
     <a href="#study">See results ↓</a>
-    <a class="watch" href="https://youtu.be/SezpXFR9vGg"
-      >▶ Watch Predictive Data Agent on YouTube ↗</a
-    >
+    <video controls playsinline muted preload="auto" aria-label="Predictive Data Agent silent walkthrough" src="demo.mp4">Use the MP4 link below.</video>
     <nav>
+      <a href="demo.mp4" download>Download MP4</a>
       <a href="https://github.com/himanshu748/predictive-data-agent"
         >View code and run instructions</a
       ><a href="../">All 18 projects</a>
     </nav>
+    <details><summary>Read the walkthrough</summary><p><strong>Is the answer already in the table?</strong><br>IBM Telco · 7,043 customers<br>DuckDB Recorded facts · TabPFN-4 Unknown outcomes<br>The agent reads the CSV schema and routes each question. Review the SQL or prediction target first.</p>
+<p><strong>How many customers use fiber optic internet?</strong><br>Lookup · recorded query<br>3,096 matching customers<br>DuckDB counts records where InternetService equals Fiber optic. No forecast is needed.</p>
+<p><strong>Which customers are most likely to churn?</strong><br>Prediction · target Churn<br>0.937 5178-LMXOP · 0.909 3551-HUAZH · 0.903 6513-EECDB<br>TabPFN-4 ranks held-out customers by churn score. These are model estimates on the demo table.</p>
+<p><strong>How well did the model rank customers?</strong><br>TabPFN-4 · held-out results<br>0.840 ROC AUC · 79.6% Accuracy<br>The demo uses a random split. Check later periods before using the ranking for outreach.</p>
+<p><strong>A correct route can still give a wrong answer</strong><br>Fallback router checks<br>12 / 16 Initial transfer set · 16 / 16 After repairs<br>Four lookup errors became regression tests. All 46 known questions now pass. New phrasing can still fail.</p>
+</details>
     <aside id="lab" data-project="agent">
       <noscript>Enable JavaScript to change the inputs.</noscript>
     </aside>
