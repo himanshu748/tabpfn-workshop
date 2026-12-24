@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabby Senses · Door 17</title>
+<style>
+*{box-sizing:border-box}body{background:#0c1420;color:#eef5ff;font:17px/1.55 system-ui,sans-serif;margin:0 auto;padding:24px 5vw 70px;max-width:1120px}
+a,small,strong{color:#6fe3cb}a{margin-right:16px;text-underline-offset:4px}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #324255;padding:8px 0 16px}
+small{font:600 13px monospace;letter-spacing:1px}h1{font-size:clamp(42px,7vw,80px);letter-spacing:-.05em;margin:24px 0 0;line-height:1.15}h2{font-size:28px;margin:0 0 8px}p{color:#bfd0e3;max-width:78ch}
+video{display:block;width:100%;aspect-ratio:16/9;background:#101b29;border-radius:12px}
+section{padding:26px 0;border-top:1px solid #324255;margin-top:24px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid #324255;text-align:right;padding:10px 6px}th:first-child,td:first-child{text-align:left}td.best{color:#6fe3cb;font-weight:600}
+@media(max-width:580px){table{font-size:13px}th,td{padding:10px 2px}body{font-size:16px}}
+</style>
+<header><small>DOOR 17 &nbsp; / &nbsp; HIMANSHU KUMAR</small><nav><a href="https://github.com/himanshu748/tabby-senses">Source</a><a href="film.mp4">MP4</a><a href="https://github.com/himanshu748/tabby-senses/blob/main/results/summary.md">Results</a></nav></header>
+<h1>Tabby Senses</h1><p>TabPFN watches a robot arm's joint encoders and swaps a lying sensor for its backup before the parcel lands.</p>
+<video controls playsinline preload="metadata" aria-label="Tabby Senses explainer video, 53 seconds" src="film.mp4"></video>
+<p>Explainer video · 53 s · the same file as <a href="https://github.com/himanshu748/tabby-senses/blob/main/media/tabby_senses.mp4">media/tabby_senses.mp4</a> in the repository.</p>
+<p>A UR5e arm from MuJoCo Menagerie places parcels on a shelf. Every 0.1 s of simulated time one TabPFN call scores all six joints, and a joint flagged twice in a row is switched to its backup encoder. The detector sees 1,024 labelled rows and is not trained or tuned.</p>
+<section><h2>Headline numbers</h2>
+<p>Measured in closed-loop simulation. Full tables and per-arm detail are in the repository's results folder.</p>
+<table><thead><tr><th></th><th>Threshold</th><th>Random forest</th><th>LightGBM</th><th>TabPFN</th></tr></thead><tbody>
+<tr><td>Slow creep: median time to swap</td><td>2.14 s</td><td>1.56 s</td><td>1.01 s</td><td class="best">0.35 s</td></tr>
+<tr><td>Slow creep: parcels within 1 mm</td><td>90%</td><td>90%</td><td>87%</td><td class="best">96%</td></tr>
+<tr><td>Mixed faults: median time to swap</td><td>0.23 s</td><td>0.20 s</td><td>0.21 s</td><td class="best">0.18 s</td></tr>
+<tr><td>Few-shot F1 with 32 logged rows</td><td>0.969</td><td>0.852</td><td>0.895</td><td class="best">0.976</td></tr>
+</tbody></table>
+<p>Trusting the encoder never swaps and places 54% of slow-creep parcels within 1 mm. An oracle that swaps the instant a fault starts places 95%. On mixed faults every detector catches all 31 faults.</p>
+</section>
+<a href="https://github.com/himanshu748/tabby-senses">Code and run instructions</a><a href="https://github.com/himanshu748/tabby-senses/blob/main/LICENSE">License</a>
+</html>
